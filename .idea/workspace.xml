@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
+      <change afterPath="$PROJECT_DIR$/app/(auth)/layout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-in/admin/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-in/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-up/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(test)/test/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/AdminSidebar.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/adminAccounts/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/layout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/stat/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/upload/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/users/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/api/GetUrlImage.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/dashboard/Applications/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/dashboard/BuyKey/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/dashboard/account/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/dashboard/settings/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/loading.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/not-found.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/AdminBadge.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/CustomTrigger.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/DrugDrop.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/InputSecret.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/Spinner.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ThemeProvider.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/badge/Online.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/ActiveApps.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/AppCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/ChangeCredentialsCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/SellsChart.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/Subscription.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/hero.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/hero.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/loginImage.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/User/UserApis.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/actions.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/admin/Apps.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/admin/adminFun.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/hash/hash.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/admin/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/admin/dashboard/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/DashSideBar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/DashSideBar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/home/layout.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/home/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/admin/AdminNavbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/register/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/HomeNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/HomeNavbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/LoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/LoginForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/Plans.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Plans.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/cards/CustomersRateCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/CustomersRateCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/sections/homepage/Herosec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sections/homepage/Herosec.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/sections/homepage/Productssec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sections/homepage/Productssec.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/ui/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/ui/input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/input.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/middleware.ts" beforeDir="false" afterPath="$PROJECT_DIR$/middleware.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/home.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/supbaseFunc.ts" beforeDir="false" afterPath="$PROJECT_DIR$/utils/supbaseFunc.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/zodSchemas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/utils/zodSchemas.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="SoftCodeSup" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ihabe123&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ihabe123/SoftCodesupabase/&quot;,
+    &quot;accountId&quot;: &quot;b9e55baa-d16a-44a2-aca5-05c3769761d6&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/node_modules/@react-types/table/src/index.d.ts" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2px2dCfAlTmLnOUuHz5A4McuTRq" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Notification.DisplayName-DoNotAsk-Material Theme Notifications&quot;: &quot;Material theme UI notifications&quot;,
+    &quot;Notification.DoNotAsk-Material Theme Notifications&quot;: &quot;true&quot;,
+    &quot;ReactCreateComponentLastSelected&quot;: &quot;arrowFunctionComponent&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/softcodesupabase/public&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\softcodesupabase\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="ReactDesignerToolWindowState">
+    <option name="myId2Visible">
+      <map>
+        <entry key="com.intellij.reactbuddy.reactComponents" value="false" />
+        <entry key="com.intellij.reactbuddy.reactInspector" value="false" />
+        <entry key="com.intellij.reactbuddy.storybook" value="false" />
+      </map>
+    </option>
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\softcodesupabase\public" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\softcodesupabase\public" />
+      <recent name="D:\softcodesupabase" />
+      <recent name="D:\softcodesupabase\app\(test)\test" />
+      <recent name="D:\softcodesupabase\app\(auth)" />
+      <recent name="D:\softcodesupabase\app\dashboard" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-WS-242.23726.96" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="" />
+      <created>1733693491107</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1733693491107</updated>
+      <workItem from="1733693492175" duration="6770000" />
+      <workItem from="1733738871792" duration="3424000" />
+      <workItem from="1733750197143" duration="3011000" />
+      <workItem from="1733755532600" duration="1797000" />
+      <workItem from="1734187977295" duration="9389000" />
+      <workItem from="1734277689457" duration="1153000" />
+      <workItem from="1734291695634" duration="1648000" />
+      <workItem from="1734357448578" duration="5358000" />
+      <workItem from="1734371516395" duration="5484000" />
+      <workItem from="1734377766773" duration="604000" />
+      <workItem from="1734384135604" duration="6783000" />
+      <workItem from="1734434929993" duration="4619000" />
+      <workItem from="1734537238463" duration="5767000" />
+      <workItem from="1734543684868" duration="1853000" />
+      <workItem from="1734699180722" duration="3604000" />
+      <workItem from="1734791009661" duration="9659000" />
+      <workItem from="1734811890714" duration="11628000" />
+      <workItem from="1734882984313" duration="2839000" />
+      <workItem from="1734975963585" duration="719000" />
+      <workItem from="1735141309306" duration="7021000" />
+      <workItem from="1735310543438" duration="2103000" />
+      <workItem from="1735312842331" duration="955000" />
+      <workItem from="1735386176832" duration="8233000" />
+      <workItem from="1735398975813" duration="1881000" />
+      <workItem from="1735401125254" duration="4615000" />
+      <workItem from="1735419979621" duration="10530000" />
+      <workItem from="1735482758923" duration="7264000" />
+      <workItem from="1735568580902" duration="3291000" />
+      <workItem from="1735676003842" duration="7946000" />
+      <workItem from="1735841682810" duration="6358000" />
+      <workItem from="1735910663959" duration="7872000" />
+      <workItem from="1735928138518" duration="3327000" />
+      <workItem from="1735935752991" duration="4255000" />
+      <workItem from="1735991545770" duration="4200000" />
+      <workItem from="1736010047549" duration="11853000" />
+      <workItem from="1736033026096" duration="57000" />
+      <workItem from="1736077113017" duration="1432000" />
+      <workItem from="1736091513104" duration="7153000" />
+      <workItem from="1736163957619" duration="5468000" />
+      <workItem from="1736170798407" duration="516000" />
+      <workItem from="1736250567360" duration="2842000" />
+      <workItem from="1736351853701" duration="6553000" />
+      <workItem from="1736513699379" duration="6627000" />
+      <workItem from="1736543491836" duration="88000" />
+      <workItem from="1736543617473" duration="9020000" />
+      <workItem from="1736602948875" duration="1118000" />
+      <workItem from="1736620041092" duration="1456000" />
+      <workItem from="1736621691921" duration="3457000" />
+      <workItem from="1736778099917" duration="3144000" />
+      <workItem from="1736804016045" duration="5076000" />
+      <workItem from="1736865166908" duration="1040000" />
+      <workItem from="1736955957821" duration="9876000" />
+      <workItem from="1737024380916" duration="5510000" />
+      <workItem from="1737042231178" duration="2101000" />
+      <workItem from="1737049487832" duration="4471000" />
+      <workItem from="1737122147083" duration="3843000" />
+      <workItem from="1737227614181" duration="15697000" />
+      <workItem from="1737286741236" duration="1302000" />
+      <workItem from="1737302742788" duration="8155000" />
+      <workItem from="1737375250264" duration="5865000" />
+      <workItem from="1737400084216" duration="2912000" />
+      <workItem from="1737483961418" duration="6992000" />
+      <workItem from="1737552531898" duration="13517000" />
+      <workItem from="1737583548678" duration="5842000" />
+      <workItem from="1737643486686" duration="9105000" />
+      <workItem from="1737659906863" duration="2074000" />
+      <workItem from="1737716952394" duration="14275000" />
+      <workItem from="1737805825297" duration="6272000" />
+      <workItem from="1738416003653" duration="8172000" />
+      <workItem from="1738507006174" duration="8465000" />
+      <workItem from="1738587359601" duration="5819000" />
+      <workItem from="1738703825886" duration="6087000" />
+      <workItem from="1738751440437" duration="13739000" />
+      <workItem from="1738856508131" duration="9316000" />
+      <workItem from="1738932927097" duration="6097000" />
+      <workItem from="1738966737438" duration="4754000" />
+      <workItem from="1739014711104" duration="2785000" />
+      <workItem from="1739042446185" duration="1889000" />
+      <workItem from="1739191556558" duration="4014000" />
+      <workItem from="1739376744487" duration="3787000" />
+      <workItem from="1739628949528" duration="514000" />
+    </task>
+    <task id="LOCAL-00001" summary="New project with supbase">
+      <option name="closed" value="true" />
+      <created>1733700274521</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1733700274521</updated>
+    </task>
+    <task id="LOCAL-00002" summary="New project with supbase">
+      <option name="closed" value="true" />
+      <created>1733700286794</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1733700286794</updated>
+    </task>
+    <task id="LOCAL-00003" summary="change 17 dec">
+      <option name="closed" value="true" />
+      <created>1734439527489</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1734439527489</updated>
+    </task>
+    <task id="LOCAL-00004" summary="change 17 dec">
+      <option name="closed" value="true" />
+      <created>1734825070910</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1734825070910</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="New project with supbase" />
+    <MESSAGE value="change 17 dec" />
+    <option name="LAST_COMMIT_MESSAGE" value="change 17 dec" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/sections/homepage/Ratesec.tsx</url>
+          <line>1</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/utils/supbaseFunc.ts</url>
+          <line>58</line>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/ui/sonner.tsx</url>
+          <line>2</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/utils/supbaseFunc.ts</url>
+          <line>77</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/app/admin/dashboard/page.tsx</url>
+          <line>1</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/ui/avatar.tsx</url>
+          <line>2</line>
+          <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/app/dashboard/layout.tsx</url>
+          <line>1</line>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/utils/supbaseFunc.ts</url>
+          <line>19</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/HomeNavbar.tsx</url>
+          <line>1</line>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
