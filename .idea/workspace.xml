@@ -1,76 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AnalysisUIOptions">
+    <option name="ANALYZE_INJECTED_CODE" value="false" />
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
-      <change afterPath="$PROJECT_DIR$/app/(auth)/layout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-in/admin/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-in/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(auth)/sign-up/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(test)/test/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/AdminSidebar.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/adminAccounts/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/layout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/stat/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/upload/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/admin/dashboard/users/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/api/GetUrlImage.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/dashboard/Applications/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/dashboard/BuyKey/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/dashboard/account/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/dashboard/settings/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/loading.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/not-found.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/AdminBadge.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/CustomTrigger.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/DrugDrop.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/InputSecret.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/Spinner.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/supabase/supabase.configuration.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/Brand.tsx" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/components/ThemeProvider.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/badge/Online.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/cards/ActiveApps.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/cards/AppCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/cards/ChangeCredentialsCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/cards/SellsChart.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/cards/Subscription.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/hero.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/sections/HeroSec.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/middleware.ts" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/public/hero.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/loginImage.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/User/UserApis.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/actions.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/admin/Apps.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/admin/adminFun.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/hash/hash.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/admin/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/admin/dashboard/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/DashSideBar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/DashSideBar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/nature.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/nature1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/nature2.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/qodana.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/app/globals.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/home/layout.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/home/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/admin/AdminNavbar.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/register/page.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/HomeNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/HomeNavbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/LoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/LoginForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/Plans.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Plans.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/cards/CustomersRateCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/CustomersRateCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/sections/homepage/Herosec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sections/homepage/Herosec.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/sections/homepage/Productssec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sections/homepage/Productssec.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/input.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middleware.ts" beforeDir="false" afterPath="$PROJECT_DIR$/middleware.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/home.jpg" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/supbaseFunc.ts" beforeDir="false" afterPath="$PROJECT_DIR$/utils/supbaseFunc.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/zodSchemas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/utils/zodSchemas.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,10 +36,14 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript JSX File" />
+        <option value="HTTP Request" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -99,17 +59,20 @@
     &quot;assignee&quot;: &quot;ihabe123&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/ihabe123/SoftCodesupabase/&quot;,
-    &quot;accountId&quot;: &quot;b9e55baa-d16a-44a2-aca5-05c3769761d6&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/ihabe123/SoftCode.git",
+    "accountId": "b9e55baa-d16a-44a2-aca5-05c3769761d6"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/node_modules/@react-types/table/src/index.d.ts" root0="SKIP_INSPECTION" />
   </component>
+  <component name="OptimizeOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
+  </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
@@ -121,15 +84,18 @@
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
+    <option name="showMembers" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;Notification.DisplayName-DoNotAsk-Material Theme Notifications&quot;: &quot;Material theme UI notifications&quot;,
     &quot;Notification.DoNotAsk-Material Theme Notifications&quot;: &quot;true&quot;,
     &quot;ReactCreateComponentLastSelected&quot;: &quot;arrowFunctionComponent&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
     &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/softcodesupabase/public&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -137,7 +103,9 @@
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
+    &quot;rearrange.code.on.save&quot;: &quot;true&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
     &quot;ts.external.directory.path&quot;: &quot;D:\\softcodesupabase\\node_modules\\typescript\\lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -157,9 +125,9 @@
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\softcodesupabase\public" />
-      <recent name="D:\softcodesupabase" />
-      <recent name="D:\softcodesupabase\app\(test)\test" />
-      <recent name="D:\softcodesupabase\app\(auth)" />
+      <recent name="D:\softcodesupabase\app\dashboard\[userId]\complete-login" />
+      <recent name="D:\softcodesupabase\app\dashboard\[userId]" />
+      <recent name="D:\softcodesupabase\app\dashboard\complete-login" />
       <recent name="D:\softcodesupabase\app\dashboard" />
     </key>
   </component>
@@ -259,6 +227,56 @@
       <workItem from="1739191556558" duration="4014000" />
       <workItem from="1739376744487" duration="3787000" />
       <workItem from="1739628949528" duration="514000" />
+      <workItem from="1739629481317" duration="3833000" />
+      <workItem from="1739633560813" duration="1642000" />
+      <workItem from="1739635253762" duration="1890000" />
+      <workItem from="1739647522304" duration="11184000" />
+      <workItem from="1739708962794" duration="1058000" />
+      <workItem from="1739727143800" duration="2943000" />
+      <workItem from="1739800906802" duration="371000" />
+      <workItem from="1739801903983" duration="3867000" />
+      <workItem from="1739867170195" duration="3722000" />
+      <workItem from="1739905835418" duration="1342000" />
+      <workItem from="1739914350018" duration="2369000" />
+      <workItem from="1739988588755" duration="4485000" />
+      <workItem from="1739994083205" duration="457000" />
+      <workItem from="1740048250091" duration="3210000" />
+      <workItem from="1740067301087" duration="21000" />
+      <workItem from="1740084827835" duration="398000" />
+      <workItem from="1740142155448" duration="8529000" />
+      <workItem from="1740241515716" duration="3619000" />
+      <workItem from="1740259240295" duration="3754000" />
+      <workItem from="1740302719332" duration="1661000" />
+      <workItem from="1740405456891" duration="6743000" />
+      <workItem from="1740588198262" duration="3868000" />
+      <workItem from="1740688788251" duration="2312000" />
+      <workItem from="1740747610334" duration="94000" />
+      <workItem from="1740749594064" duration="20000" />
+      <workItem from="1740838832132" duration="70000" />
+      <workItem from="1740839039623" duration="2010000" />
+      <workItem from="1740841206170" duration="407000" />
+      <workItem from="1740914167525" duration="7000" />
+      <workItem from="1740931864484" duration="1088000" />
+      <workItem from="1741018502240" duration="5328000" />
+      <workItem from="1741088227726" duration="1661000" />
+      <workItem from="1741105679403" duration="4636000" />
+      <workItem from="1741130025383" duration="180000" />
+      <workItem from="1741183316695" duration="7540000" />
+      <workItem from="1741277069141" duration="3473000" />
+      <workItem from="1741358057038" duration="2167000" />
+      <workItem from="1741437241471" duration="3371000" />
+      <workItem from="1741441044833" duration="135000" />
+      <workItem from="1741441966069" duration="388000" />
+      <workItem from="1741442406945" duration="9920000" />
+      <workItem from="1741529349254" duration="5445000" />
+      <workItem from="1741716851802" duration="1664000" />
+      <workItem from="1741790037236" duration="8169000" />
+      <workItem from="1741882120604" duration="6003000" />
+      <workItem from="1741955501051" duration="5212000" />
+      <workItem from="1741972418516" duration="1365000" />
+      <workItem from="1742043985547" duration="10208000" />
+      <workItem from="1742125649640" duration="7326000" />
+      <workItem from="1742142737162" duration="324000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />
@@ -310,6 +328,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="SHOW_PATCH_IN_EXPLORER" value="true" />
     <MESSAGE value="New project with supbase" />
     <MESSAGE value="change 17 dec" />
     <option name="LAST_COMMIT_MESSAGE" value="change 17 dec" />
@@ -348,19 +367,23 @@
           <option name="timeStamp" value="15" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/app/dashboard/layout.tsx</url>
-          <line>1</line>
-          <option name="timeStamp" value="16" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/utils/supbaseFunc.ts</url>
           <line>19</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/components/HomeNavbar.tsx</url>
-          <line>1</line>
+          <url>file://$PROJECT_DIR$/components/sidebar/DashSidebar.tsx</url>
           <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/navbar/HomeNavbar.tsx</url>
+          <line>1</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/components/navbar/DashNavbar.tsx</url>
+          <line>35</line>
+          <option name="timeStamp" value="22" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
