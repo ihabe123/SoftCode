@@ -3,7 +3,7 @@ import React, {useEffect, useState} from "react";
 import {SidebarInset, SidebarProvider} from "@/components/ui/sidebar";
 import {DashSidebar} from "@/components/sidebar/DashSidebar";
 import {useSession} from "next-auth/react";
-import {redirect} from "next/navigation";
+import {redirect, usePathname} from "next/navigation";
 import Loading from "@/app/loading";
 import dayjs from "dayjs";
 import {DashNavbar} from "@/components/navbar/DashNavbar";
@@ -16,9 +16,11 @@ export default function DashboardLayout({
                                         }: {
     children: React.ReactNode;
 }) {
-    const [isFirstTime, setIsFirstTime] = useState<boolean | undefined>(undefined);
+    const [isFirstTime, setIsFirstTime] = useState<boolean>(true);
     const [title, setTitle] = useState<string | undefined>(undefined);
     const [publicUrl, setPublicUrl] = useState<string | undefined>(undefined);
+    const pathname = usePathname();
+    const id = pathname.split("/")[2];
     const {status, data} = useSession({
         required: true,
         onUnauthenticated() {
@@ -42,7 +44,7 @@ export default function DashboardLayout({
             const isExpired = dayjs(data.expires).isBefore(dayjs());
             if (isExpired) return redirect('/auth');
         }
-    }, [data]);
+    }, [data, publicUrl, title, pathname, id]);
 
     return (
 

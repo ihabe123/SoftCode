@@ -8,7 +8,7 @@ import Image from "next/image";
 import {usePathname} from "next/navigation";
 import {SaveCompanyData} from "@/app/cookies/WriteData";
 
-export const DashNavbar = ({isFirstTime = false}: { isFirstTime: boolean | undefined }) => {
+export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) => {
     const userData = useContext(SessionContext)
     const [loading, setLoading] = useState(false)
 
@@ -50,6 +50,7 @@ export const DashNavbar = ({isFirstTime = false}: { isFirstTime: boolean | undef
                 }} loading={loading}>
                     SignOut
                 </Button>
+
 
             </div>
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState} from "react";
+import {useState} from "react";
 
 import {toast} from "sonner";
 
@@ -12,32 +12,38 @@ import {LoginButton} from "@/components/Buttons/LoginButton";
 const page = () => {
 
 
-
+// eslint-disable-next-line react-hooks/rules-of-hooks
+    const [loading, setLoading] = useState(false);
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const [loading1,setloading1] = useState(false)
-    async function LoginGoogle(){
+    const [loading1, setloading1] = useState(false)
+
+    async function LoginGoogle() {
         setloading1(true)
-     const res = await signIn('google',{callbackUrl:`http://localhost:3000/dashboard/`})
+        const res = await signIn('google', {callbackUrl: `http://localhost:3000/dashboard/`})
 
-        if(res?.error) return toast.error(res.error)
-           setloading1(false)
+        if (res?.error) return toast.error(res.error)
+        setloading1(false)
+    }
 
-
+    async function loginGithub() {
+        setLoading(true);
+        const res = await signIn('github', {callbackUrl: `http://localhost:3000/dashboard/`})
+        if (res?.error) return toast.error(res.error);
+        setloading1(false)
     }
 
 
-
-return(
-    <section className='w-full h-screen  flex flex-col  justify-evenly items-center   '>
+    return (
+        <section className='w-full h-screen  flex flex-col  justify-evenly items-center   '>
 
             <h1 className='font-extrabold text-2xl  text-center '>&#34;Unlock a world of
                 possibilities — your journey begins with a single login.&#34;</h1>
 
-              <div className='gap-5 flex flex-col  md:w-1/2  mx-auto w-full'>
-                  <LoginButton provider='google' Loginfn={LoginGoogle} loading={loading1}/>
-                  <LoginButton provider='github'/>
-              </div>
+            <div className='gap-5 flex flex-col  md:w-1/2  mx-auto w-full'>
+                <LoginButton provider='google' Loginfn={LoginGoogle} loading={loading1}/>
+                <LoginButton provider='github' Loginfn={loginGithub} loading={loading}/>
+            </div>
 
             <h1 className='text-base'>
                 <span className='underline underline-offset-2 font-extrabold decoration-2'>Note</span>
@@ -48,10 +54,8 @@ return(
             </h1>
 
 
-
-
-    </section>
-)
+        </section>
+    )
 }
 export default page;
 
