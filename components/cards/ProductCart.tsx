@@ -1,0 +1,5 @@
+export const ProductCart = () => {
+    return (
+        <></>
+    );
+};
