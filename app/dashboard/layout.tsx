@@ -32,30 +32,32 @@ export default function DashboardLayout({
         if (data) {
             CheckFirstTime(data).then((res) => {
                 setIsFirstTime(res);
+
                 if (!res) {
                     GetCompanyData(data.user.id).then((res) => {
                         setTitle(res?.title);
                         setPublicUrl(res?.image);
                     });
                 }
+
             });
 
             // Check if session has expired
             const isExpired = dayjs(data.expires).isBefore(dayjs());
             if (isExpired) return redirect('/auth');
         }
-    }, [data, publicUrl, title, pathname, id]);
+    }, [data, id, pathname]);
 
     return (
 
         <CompanyContext value={{title, publicUrl}}>
-            <SidebarProvider className="w-screen h-screen" defaultOpen={false}>
+            <SidebarProvider className="w-full h-full " defaultOpen={false}>
                 {status === 'loading' ? (
                     <Loading/>
                 ) : status === 'authenticated' && (
                     <>
                         <DashSidebar/>
-                        <main className="w-full h-full relative">
+                        <main className="w-full h-full px-5 ">
                             <SidebarInset className="">
                                 <DashNavbar isFirstTime={isFirstTime}/>
                                 {children}

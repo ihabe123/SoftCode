@@ -13,7 +13,7 @@ import {
     useSidebar
 } from "@/components/ui/sidebar";
 import {BrandFont} from "@/components/Brand";
-import {ChartBarBig, ChevronLeft, ChevronRight, House, LogOut, UserRound} from "lucide-react";
+import {ChartBarBig, ChevronLeft, ChevronRight, House, LogOut, ShoppingBasket, UserRound} from "lucide-react";
 
 import {Avatar, AvatarImage} from "@/components/ui/avatar";
 import {useContext} from "react";
@@ -67,6 +67,15 @@ export const DashSidebar = () => {
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                         </SidebarMenu>
+                        <SidebarMenu>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton onClick={() => {
+                                    router.push(`/dashboard/${userId}/shop`)
+                                }}>
+                                    <ShoppingBasket/> Shop
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
             </SidebarContent>
@@ -77,8 +86,8 @@ export const DashSidebar = () => {
                             <DropdownMenu>
                                 <DropdownMenuTrigger>
                                     <Avatar className=' w-8 h-8'>
-                                        {data?.data?.user ?
-                                            <AvatarImage src={String(data?.data.user.image)}/>
+                                        {data?.data?.user.image ?
+                                            <AvatarImage src={data?.data.user.image}/>
                                             :
 
                                             <Skeleton className='w-full h-full'/>

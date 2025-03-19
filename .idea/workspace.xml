@@ -9,10 +9,10 @@
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/auth/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/auth/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,12 +45,12 @@
     &quot;assignee&quot;: &quot;ihabe123&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/ihabe123/SoftCode.git",
-    "accountId": "b9e55baa-d16a-44a2-aca5-05c3769761d6"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ihabe123/SoftCode.git&quot;,
+    &quot;accountId&quot;: &quot;b9e55baa-d16a-44a2-aca5-05c3769761d6&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/node_modules/@react-types/table/src/index.d.ts" root0="SKIP_INSPECTION" />
   </component>
@@ -81,7 +81,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
     &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;test&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/softcodesupabase/public&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -262,7 +262,9 @@
       <workItem from="1741972418516" duration="1365000" />
       <workItem from="1742043985547" duration="10208000" />
       <workItem from="1742125649640" duration="7326000" />
-      <workItem from="1742142737162" duration="2003000" />
+      <workItem from="1742142737162" duration="4261000" />
+      <workItem from="1742153363746" duration="677000" />
+      <workItem from="1742216691881" duration="2557000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />

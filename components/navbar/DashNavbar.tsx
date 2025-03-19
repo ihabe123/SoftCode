@@ -3,36 +3,55 @@ import {Button} from "@/components/ui/button";
 import {SessionContext, signOut} from "next-auth/react";
 import {useContext, useEffect, useState} from "react";
 import {Skeleton} from "@/components/ui/skeleton";
-import {GetCompanyLogo, GetCompanyTitle} from "@/app/supabase/companies";
+
 import Image from "next/image";
-import {usePathname} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 import {SaveCompanyData} from "@/app/cookies/WriteData";
+import {ShoppingCart} from "lucide-react";
+import {CompanyContext} from "@/app/GlobalContext/user.context";
+import supabase from "@/app/supabase/supabase.configuration";
+import {GetBusket} from "@/app/supabase/products";
+
 
 export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) => {
     const userData = useContext(SessionContext)
+    const companyData = useContext(CompanyContext)
     const [loading, setLoading] = useState(false)
-
-    const [name, setName] = useState<string | null>(null)
-    const [logo, setLogo] = useState<string | null>(null)
+    const [busket, setBusket] = useState<number | undefined>(0)
+    const router = useRouter()
+    const [name, setName] = useState<string | undefined>(undefined)
+    const [logo, setLogo] = useState<string | undefined>(undefined)
     const pathname = usePathname();
     const id = pathname.split("/")[2];
+
+
     useEffect(() => {
 
         if (!isFirstTime && userData?.data?.user) {
 
 
-            GetCompanyTitle(userData?.data?.user.id)
-                .then((name) => setName(name))
-            GetCompanyLogo(userData.data.user.id)
-                .then((logo) => setLogo(logo))
+            setLogo(companyData?.publicUrl);
+            setName(companyData?.title)
+            GetBusket(userData?.data?.user.id as string).then((res) => setBusket(res?.length))
 
+            supabase
+                .channel("track_busket")
+                .on(
+                    "postgres_changes",
+                    {schema: "public", table: "busket", event: "*"},
+                    (payload) => {
+                        GetBusket(userData?.data?.user.id as string).then((res) => setBusket(res?.length))
+
+                    }
+                )
+                .subscribe()
 
         }
         if (name && logo) {
             SaveCompanyData(name, logo);
         }
 
-    }, [userData, isFirstTime, id]);
+    }, [userData, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title]);
     return (
         <header
             className={`w-full py-5  h-[70px]  items-center bg-sidebar  flex  px-16 ${!isFirstTime ? 'justify-between' : 'justify-end'}`}>
@@ -49,6 +68,13 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                     signOut({callbackUrl: '/auth'})
                 }} loading={loading}>
                     SignOut
+                </Button>
+
+                <Button variant='ghost' size='icon' className='relative' onClick={() => {
+                    router.push(`/dashboard/${userData?.data?.user.id}/cart`)
+                }}>
+                    <ShoppingCart/>
+                    <div className='absolute -bottom-2 bg-black text-white w-5 h-5 -right-2 rounded-full'>{busket}</div>
                 </Button>
 
 
