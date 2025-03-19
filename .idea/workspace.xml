@@ -8,11 +8,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
+      <change afterPath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/badge.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/select.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/stripe/checkout.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/webhook/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/supabase/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/products.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/supabase/supabase.configuration.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/supabase.configuration.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/cards/ProductCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/cards/ProductCart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCart.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,8 +37,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTTP Request" />
-        <option value="TypeScript File" />
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -81,7 +95,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
     &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;test&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;paiment&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/softcodesupabase/public&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -265,6 +279,11 @@
       <workItem from="1742142737162" duration="4261000" />
       <workItem from="1742153363746" duration="677000" />
       <workItem from="1742216691881" duration="2557000" />
+      <workItem from="1742241156157" duration="13562000" />
+      <workItem from="1742317121889" duration="2492000" />
+      <workItem from="1742325916942" duration="3495000" />
+      <workItem from="1742329526225" duration="3527000" />
+      <workItem from="1742340488461" duration="5442000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />
@@ -370,7 +389,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/components/navbar/DashNavbar.tsx</url>
-          <line>35</line>
+          <line>54</line>
           <option name="timeStamp" value="22" />
         </line-breakpoint>
       </breakpoints>

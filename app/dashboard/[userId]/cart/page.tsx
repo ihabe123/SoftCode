@@ -15,10 +15,10 @@ const page = () => {
         GetProducts().then((products) => setProducts(products))
     }, []);
     return (
-        <section className='w-full h-full bg-sidebar p-3'>
+        <section className='w-full min-h-screen bg-sidebar p-3'>
             <div className='space-y-4 my-4'>
                 <h1 className='text-3xl font-bold'>Hi {userData?.data?.user.name} !</h1>
-                <p>You have X items in your cart. Ready to check out?</p>
+                <p>You have {products?.length} items in your cart. Ready to check out?</p>
             </div>
             <main className='w-full h-full '>
                 {products?.map((p, index) => (<ProductCart key={index} {...p} userId={userData?.data?.user.id}/>))}

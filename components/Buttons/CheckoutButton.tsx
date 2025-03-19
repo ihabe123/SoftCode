@@ -1,0 +1,20 @@
+'use client'
+
+import {loadStripe} from '@stripe/stripe-js';
+import {Button} from "@/components/ui/button";
+import {useContext} from "react";
+import {SessionContext} from "next-auth/react";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY!);
+
+const CheckoutButton = () => {
+    const userData = useContext(SessionContext)
+    const finalUrl = `/api/checkout_sessions?userId=${userData?.data?.user.id}&name=${userData?.data?.user.name}&email=${userData?.data?.user.email}`
+    return (
+        <form action={finalUrl} method='POST'>
+            <Button type='submit'>Buy Now</Button>
+        </form>
+    );
+};
+
+export default CheckoutButton;

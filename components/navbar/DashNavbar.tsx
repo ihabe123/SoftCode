@@ -74,7 +74,8 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                     router.push(`/dashboard/${userData?.data?.user.id}/cart`)
                 }}>
                     <ShoppingCart/>
-                    <div className='absolute -bottom-2 bg-black text-white w-5 h-5 -right-2 rounded-full'>{busket}</div>
+                    <div
+                        className='absolute -bottom-2 bg-black dark:bg-white text-white dark:text-black w-5 h-5 -right-2 rounded-full'>{busket}</div>
                 </Button>
 
 

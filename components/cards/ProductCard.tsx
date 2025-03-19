@@ -34,6 +34,8 @@ export const ProductCard = ({
         const error = await AddToCart(userId as string, id);
         if (error) {
             toast.error(error.message)
+        } else {
+            toast.success('Success: products insered successfully')
         }
     }
 
