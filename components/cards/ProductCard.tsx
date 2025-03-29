@@ -1,72 +1,88 @@
 'use client'
-import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from "@/components/ui/card";
+import {Card, CardContent, CardFooter, CardHeader, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
-import Image from "next/image";
 import {Skeleton} from "@/components/ui/skeleton";
 import {AddToCart} from "@/app/supabase/products";
 import {toast} from "sonner";
+import Image from "next/image";
 
 export interface ProductsInterface {
 
-    id: string,
+    product_id: string,
     userId: string | undefined,
-    name: string,
-    slogan: string,
-    description: string,
-    imageUrl: string,
-    MonthPrice: number,
-    YearPrice: number
+    product_name: string,
+    product_description: string | null,
+    product_imageUrl: string[],
+    MonthPrice: number | null,
+    YearPrice: number | null
 
 
 }
 
 export const ProductCard = ({
-                                name,
-                                slogan,
-                                description,
+                                product_id,
+                                product_description,
+                                product_name,
+                                product_imageUrl,
                                 MonthPrice,
                                 YearPrice,
-                                imageUrl,
+
                                 userId,
-                                id
+
                             }: ProductsInterface) => {
+
+
     async function PutCart() {
-        const error = await AddToCart(userId as string, id);
-        if (error) {
-            toast.error(error.message)
-        } else {
-            toast.success('Success: products insered successfully')
-        }
+        await Promise.all(product_imageUrl.map(async (image) => {
+            const error = await AddToCart(userId, product_id, image, product_name, product_description)
+            if (error) {
+                toast.error(error.message)
+            } else {
+                toast.success('Success: products insered successfully')
+            }
+        }))
+
     }
+
 
     return (
 
         <Card className="min-w-[350px]  shadow-lg rounded-2xl overflow-hidden p-4">
 
-            <div className="relative w-full h-48 border-b p-2">
-                {!imageUrl ? <Skeleton className='w-full h-full'/> : <Image src={imageUrl} alt={name} fill/>}
-            </div>
 
             <CardHeader className="p-4">
-                <CardTitle className="text-2xl font-semibold">{!name ?
-                    <Skeleton className='w-1/2 h-5'/> : name}</CardTitle>
-                <CardDescription className="text-sm text-gray-500">
-                    {!slogan ? <Skeleton className='w-full h-5'/> : name}
-                </CardDescription>
+                <div className='w-full h-52  mx-auto relative'>
+                    {product_imageUrl.length > 0 ? (
+                        product_imageUrl.map((image, index) => (
+                            <Image src={image} key={index} alt={product_name} layout="fill" objectFit="cover"/>
+                        ))
+                    ) : (
+                        <Skeleton className='w-full h-full'/>
+                    )}
+
+
+                </div>
+
+
+                <CardTitle className="text-2xl font-semibold">{!product_name ?
+                    <Skeleton className='w-1/2 h-5'/> : product_name}</CardTitle>
+
             </CardHeader>
 
             <CardContent className="p-4">
-                {!MonthPrice && !YearPrice ? <Skeleton className='w-full h-10'/> :
-                    <div className="flex items-center justify-evenly space-x-4 ">
 
-                        <h2 className="text-xl font-bold text-green-600">{MonthPrice}$/month</h2>
-                        <span className="text-sm text-gray-500">or</span>
-                        <h2 className="text-xl font-bold text-green-600">{YearPrice}$/year</h2>
-                    </div>
-                }
-                <p className="text-gray-700 mt-2 ">
-                    {!description ? <Skeleton className='w-full h-20'/> : description}
-                </p>
+                <div className="flex items-center justify-evenly space-x-4 ">
+
+                    <h2 className="text-xl font-bold text-green-600">{!MonthPrice ?
+                        <Skeleton className='w-10 h-5'/> : (MonthPrice / 100).toFixed(2)}$/month</h2>
+                    <span className="text-sm text-gray-500">or</span>
+                    <h2 className="text-xl font-bold text-green-600">{!YearPrice ?
+                        <Skeleton className='w-10 h-5'/> : (YearPrice / 100).toFixed(2)}$/year</h2>
+                </div>
+
+                <span className="text-gray-700 mt-2 ">
+                    {!product_description ? <Skeleton className='w-full h-20'/> : product_description}
+                </span>
 
             </CardContent>
 

@@ -27,7 +27,7 @@ export default function RootLayout({
 
 
     return (
-        <html lang="en" suppressHydrationWarning className='class'>
+        <html lang="en" suppressHydrationWarning className='dark'>
         <body
             className={`${QuanticoFont.className} antialiasing`}
         >

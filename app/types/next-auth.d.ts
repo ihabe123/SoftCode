@@ -1,7 +1,7 @@
-// types/next-auth.d.ts or src/types/next-auth.d.ts
+// types/next-sign-in.d.ts or src/types/next-sign-in.d.ts
 
 
-import NextAuth, {DefaultSession} from 'next-auth';
+import {DefaultSession} from 'next-auth';
 
 declare module 'next-auth' {
     interface Session {

@@ -65,7 +65,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
 
                 <Button onClick={() => {
                     setLoading(true);
-                    signOut({callbackUrl: '/auth'})
+                    signOut({callbackUrl: '/sign-in'})
                 }} loading={loading}>
                     SignOut
                 </Button>

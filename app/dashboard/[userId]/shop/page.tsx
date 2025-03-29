@@ -1,24 +1,30 @@
-'use client'
+'use client';
+
 import {useContext, useEffect, useState} from "react";
-import {GetProducts} from "@/app/supabase/products";
-import {ProductCard, ProductsInterface} from "@/components/cards/ProductCard";
 import {SessionContext} from "next-auth/react";
+import {CustomProductsInterface, getProducts} from "@/app/stripe/stripe";
+import {ProductCard} from "@/components/cards/ProductCard";
 
-const page = () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const [products, setProducts] = useState<ProductsInterface[]>()
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const userData = useContext(SessionContext)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+const Page = () => {
+    const [products, setProducts] = useState<(CustomProductsInterface | undefined)[]>([]);
+    const userData = useContext(SessionContext);
+
     useEffect(() => {
-        GetProducts().then((products) => setProducts(products))
+        const fetchProducts = async () => {
+            const pr = await getProducts();
+            setProducts(pr);
+        };
+        fetchProducts();
     }, []);
+
     return (
-        <section className='w-full h-full bg-sidebar grid gap-16 grid-cols-3 py-5'>
-
-            {products?.map((p, index) => (<ProductCard key={index} {...p} userId={userData?.data?.user.id}/>))}
-
+        <section
+            className="w-full h-full bg-sidebar grid gap-16 lg:grid-cols-3 py-5 md:grid-cols-2 sm:grid-cols-1 ">
+            {products?.map((p, index) => (
+                <ProductCard key={index} {...p} userId={userData?.data?.user.id}/>
+            ))}
         </section>
-    )
-}
-export default page;
+    );
+};
+
+export default Page;

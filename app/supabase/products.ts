@@ -29,15 +29,58 @@ export async function GetProducts() {
     });
 }
 
-export async function AddToCart(userId: string, productId: string) {
+export async function AddToCart(userId: string | undefined, productId: string, product_image: string, product_name: string, product_description: string | null) {
     const {error} = await supabase.from('busket').insert({
         userId: userId,
         productId: productId,
+        product_name: product_name,
+        product_image: product_image,
+        product_description: product_description,
+        status: 'pending'
     })
     return error;
+
 }
 
 export async function GetBusket(userId: string) {
-    const {data} = await supabase.from('busket').select('productId').eq('userId', userId);
-    return data;
+    const {data} = await supabase.from('busket').select('*').eq('userId', userId);
+    return data?.map((product) => {
+        return {
+            product_id: product.productId,
+            product_name: product.product_name,
+            product_description: product.product_description,
+            product_imageUrl: product.product_image,
+            product_status: product.status
+
+
+        }
+    })
 }
+
+export async function getActivationKeyDetails(userId: string, productId: string) {
+    const {data} = await supabase.from('subscriptions').select('*').eq('userId', userId).eq('product_id', productId);
+    return data?.map((product) => {
+        return {
+            userId: product.userId,
+            name: product.name,
+            email: product.email,
+            start: product.start,
+            period: product.period,
+            end: product.end,
+            product_id: product.product_id,
+            activation_key: product.activation_key
+        } as ActivationKeyInt
+    })
+}
+
+export interface ActivationKeyInt {
+    userId: string,
+    name: string,
+    email: string,
+    start: string,
+    period: string,
+    end: string,
+    product_id: string,
+    activation_key: string
+}
+

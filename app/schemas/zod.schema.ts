@@ -25,3 +25,7 @@ export const companySchema = z.object({
         .refine((file) => file.size < 2 * 1024 * 1024, "File must be under 2MB"),
     info: z.string().min(10, 'More information = better app')
 })
+export const AdminLoginSchema = z.object({
+    email: z.string().email('email must be valid'),
+    password: z.string().nonempty('password must be valid')
+})

@@ -1,9 +1,37 @@
 import NextAuth, {NextAuthOptions} from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import GitHubProvider from "next-auth/providers/github";
+import CredentialsProvider from "next-auth/providers/credentials";
+import supabase from "@/app/supabase/supabase.configuration";
+import {SupabaseAdapter} from "@next-auth/supabase-adapter";
 
 export const authOptions: NextAuthOptions = {
     providers: [
+        CredentialsProvider({
+            name: 'Crendentials',
+            credentials: {
+                email: {label: "Email", type: "email"},
+                password: {label: "Password", type: "password"}
+            },
+            async authorize(credentials) {
+                const {email, password} = credentials!;
+
+                const {data: {user}, error} = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+                const {data} = await supabase.from('admin').select('email').eq('email', user?.email);
+                if (data?.length === 0) {
+                    throw new Error('your not admin')
+                }
+
+                if (error || !user) {
+                    return error?.message
+                }
+
+                return user;
+            }
+        }),
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID!,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
@@ -14,6 +42,7 @@ export const authOptions: NextAuthOptions = {
         })
 
     ],
+    adapter: SupabaseAdapter(supabase),
     cookies: {
         sessionToken: {
             name: 'session_token',

@@ -1,52 +1,75 @@
-
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+html, body {
+    overflow-x: hidden;
+}
 
 @layer base {
-  :root {
-    --background : #FFFFFF;
-    --radius: 0.5rem
-  ;
-    --sidebar-background : 0 0% 98%;
-    --sidebar-foreground : 240 5.3% 26.1%;
-    --sidebar-primary : 240 5.9% 10%;
-    --sidebar-primary-foreground : 0 0% 98%;
-    --sidebar-accent : 240 4.8% 95.9%;
-    --sidebar-accent-foreground : 240 5.9% 10%;
-    --sidebar-border : 220 13% 91%;
-    --sidebar-ring : 217.2 91.2% 59.8%}
-  .dark {
-    --background: #101010  ;
-    --foreground: #000000 ;
-    --sidebar-background : 240 5.9% 10%;
-    --sidebar-foreground : 240 4.8% 95.9%;
-    --sidebar-primary : 224.3 76.3% 48%;
-    --sidebar-primary-foreground : 0 0% 100%;
-    --sidebar-accent : 240 3.7% 15.9%;
-    --sidebar-accent-foreground : 240 4.8% 95.9%;
-    --sidebar-border : 240 3.7% 15.9%;
-    --sidebar-ring : 217.2 91.2% 59.8%;
-  }
+    :root {
+        --background: #0A0F1E;
+        --radius: 0.5rem;
+        --sidebar-background: 0 0% 98%;
+        --sidebar-foreground: 240 5.3% 26.1%;
+        --sidebar-primary: 240 5.9% 10%;
+        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-accent: 240 4.8% 95.9%;
+        --sidebar-accent-foreground: 240 5.9% 10%;
+        --sidebar-border: 220 13% 91%;
+        --sidebar-ring: 217.2 91.2% 59.8%
+    }
+
+    .dark {
+        --background: #101010;
+        --foreground: #FFFFFF;
+        --sidebar-background: 240 5.9% 10%;
+        --sidebar-foreground: 240 4.8% 95.9%;
+        --sidebar-primary: 224.3 76.3% 48%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 240 3.7% 15.9%;
+        --sidebar-accent-foreground: 240 4.8% 95.9%;
+        --sidebar-border: 240 3.7% 15.9%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
 
 
+}
+
+.heroSection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background-image: url("/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: max-content;
+    object-fit: cover;
+    width: 100%;
 
 }
 
 .DropDownMenuItem {
-  @apply  py-4 px-5 text-sm border-b hover:cursor-pointer;
+    @apply py-4 px-5 text-sm border-b hover:cursor-pointer;
 }
+
 .DropDownMenuContent {
-  @apply  dark:bg-sidebar-foreground/20 w-[300px] mt-3;
+    @apply dark:bg-sidebar-foreground/20 w-[300px] mt-3;
 }
 
 .HeroButton {
-  @apply md:w-fit md:h-12
+    @apply md:w-fit md:h-12
 }
 
 /* for form items */
+.FormInput {
+    @apply h-12;
+}
 
+.FormButton {
+    @apply w-1/2 h-12 mx-auto;
+}
 
 

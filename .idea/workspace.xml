@@ -8,25 +8,45 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
-      <change afterPath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/ui/badge.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/ui/select.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/sign-in/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(root)/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/dashboard/[userId]/success/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/interfaces/rating.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/supabase/admin.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/supabase/key.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/ActivationShowCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/HighlightCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/cards/RatingCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/forms/AdminLoginForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/sections/HighlightSec.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/sections/RatingSec.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/hero.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/test.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/stripe/checkout.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/webhook/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/checkout_sessions/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/checkout_sessions/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/webhook/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/webhook/route.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/profile/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/schemas/zod.schema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/schemas/zod.schema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/stripe/stripe.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/stripe/stripe.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/supabase/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/products.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/supabase/supabase.configuration.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/supabase.configuration.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/types/next-auth.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/types/next-auth.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/cards/ProductCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCard.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/cards/ProductCart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCart.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sidebar/DashSidebar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/navbar/HomeNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/navbar/HomeNavbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/sections/HeroSec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sections/HeroSec.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -125,10 +145,10 @@
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\softcodesupabase\public" />
+      <recent name="D:\softcodesupabase\app\(root)" />
+      <recent name="D:\softcodesupabase\app\(admin)\admin" />
+      <recent name="D:\softcodesupabase\app\(admin)" />
       <recent name="D:\softcodesupabase\app\dashboard\[userId]\complete-login" />
-      <recent name="D:\softcodesupabase\app\dashboard\[userId]" />
-      <recent name="D:\softcodesupabase\app\dashboard\complete-login" />
-      <recent name="D:\softcodesupabase\app\dashboard" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -283,7 +303,15 @@
       <workItem from="1742317121889" duration="2492000" />
       <workItem from="1742325916942" duration="3495000" />
       <workItem from="1742329526225" duration="3527000" />
-      <workItem from="1742340488461" duration="5442000" />
+      <workItem from="1742340488461" duration="6005000" />
+      <workItem from="1742388770176" duration="13858000" />
+      <workItem from="1742412365676" duration="510000" />
+      <workItem from="1742488683760" duration="1922000" />
+      <workItem from="1742512296257" duration="7851000" />
+      <workItem from="1742569905616" duration="4453000" />
+      <workItem from="1742736158628" duration="899000" />
+      <workItem from="1743265910016" duration="3248000" />
+      <workItem from="1743277520818" duration="11249000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />
@@ -384,7 +412,6 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/components/navbar/HomeNavbar.tsx</url>
-          <line>1</line>
           <option name="timeStamp" value="19" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">

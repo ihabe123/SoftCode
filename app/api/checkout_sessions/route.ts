@@ -8,6 +8,7 @@ export async function POST(req: NextRequest) {
     const userId = req.nextUrl.searchParams.get("userId");
     const name = req.nextUrl.searchParams.get("name");
     const email = req.nextUrl.searchParams.get("email");
+    const priceId = req.nextUrl.searchParams.get('priceId');
 
     try {
         const headersList = await headers()
@@ -29,12 +30,13 @@ export async function POST(req: NextRequest) {
         const session = await stripe.checkout.sessions.create({
             line_items: [
                 {
-                    price: 'price_1R4435HVBYVtFYfY9JYRunL9',
+                    price: priceId as string,
                     quantity: 1,
                 },
             ],
             mode: 'subscription',
-            success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
+
+            success_url: `${origin}/dashboard/${userId}/success?sessionId={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/?canceled=true`,
             customer_email: user.metadata.email,
             metadata: {
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
             }
         });
 
-        
+
         console.log("Session metadata:", session.metadata);
 
         return NextResponse.redirect(session.url!, 303)
