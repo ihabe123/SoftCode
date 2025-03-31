@@ -9,9 +9,10 @@ import Loading from "@/app/loading";
 import Providers from "@/components/Providers";
 
 
-const QuanticoFont = Inter({
+const InterFont = Inter({
     weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
     display: 'swap',
+    subsets: ['latin']
 });
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning className='dark'>
         <body
-            className={`${QuanticoFont.className} antialiasing`}
+            className={`${InterFont.className} antialiasing`}
         >
         <ThemeProvider
             attribute="class"
