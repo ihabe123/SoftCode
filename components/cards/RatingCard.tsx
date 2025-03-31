@@ -13,7 +13,7 @@ interface props {
 
 export const RatingCard = ({avatarUrl, person, rating, role, description}: props) => {
     return (
-        <Card className='bg-dark w-[450px]'>
+        <Card className='bg-dark w-full'>
             <CardHeader>
                 <div className='flex items-center gap-5 '>
                     <Avatar>

@@ -4,6 +4,7 @@ import {HomeNavbar} from "@/components/navbar/HomeNavbar";
 import {HighlightSec} from "@/components/sections/HighlightSec";
 import {RatingSec} from "@/components/sections/RatingSec";
 import {ratingInt} from "@/app/interfaces/rating";
+import Image from "next/image";
 
 const people: ratingInt[] = [
     {
@@ -40,11 +41,20 @@ export default function Home() {
 
 
     return (
-        <section className='heroSection '>
+        <section className=' w-screen relative h-full overflow-hidden '>
+            <Image
+                src='/hero.jpg'
+                alt='hero'
+                fill
+                className='-z-10 left-0 top-0 w-screen h-screen object-cover'
+                aria-hidden="true"
+            />
             <HomeNavbar/>
             <HeroSec/>
-            <HighlightSec/>
-            <RatingSec/>
+            <div className='backdrop-blur-2xl'>
+                <HighlightSec/>
+                <RatingSec/>
+            </div>
 
 
         </section>

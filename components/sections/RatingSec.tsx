@@ -26,14 +26,27 @@ const people: ratingInt[] = [
 
         description: 'The platform is incredibly well-designed for app deployment. As a data developer, I found it easy to integrate analytics into my app and get real-time feedback.',
         role: 'Data Developer',
+    },
+    {
+        person: 'Adrian J.',
+        rating: 5,
+        description: 'L realy like this app',
+        role: 'Senior Developer',
+    },
+    {
+        person: 'Adrian J.',
+        rating: 5,
+        description: 'L realy like this app',
+        role: 'Senior Developer',
     }
 ]
 
 export const RatingSec = () => {
     return (
-        <section>
+        <section className=' w-full space-y-10'>
             <h2 className='text-5xl font-bold text-white text-center'>View Our Customers rate our services</h2>
-            <div className='grid grid-cols-2 gap-6 p-3'>
+            <div className='grid grid-cols-3 gap-2 p-3  '>
+
                 {people.map((rate, index) => <RatingCard {...rate} key={index}/>)}
             </div>
 

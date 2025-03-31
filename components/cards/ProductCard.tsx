@@ -8,7 +8,7 @@ import Image from "next/image";
 
 export interface ProductsInterface {
 
-    product_id: string,
+    product_id: string | undefined,
     userId: string | undefined,
     product_name: string,
     product_description: string | null,
@@ -34,7 +34,7 @@ export const ProductCard = ({
 
     async function PutCart() {
         await Promise.all(product_imageUrl.map(async (image) => {
-            const error = await AddToCart(userId, product_id, image, product_name, product_description)
+            const error = await AddToCart(userId, product_id)
             if (error) {
                 toast.error(error.message)
             } else {

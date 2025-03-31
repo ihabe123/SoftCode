@@ -2,17 +2,24 @@
 import {useContext, useEffect, useState} from "react";
 import {SessionContext} from "next-auth/react";
 import {GetBusket} from "@/app/supabase/products";
-import {CustomProductsInterface} from "@/app/stripe/stripe";
 import {ProductCart} from "@/components/cards/ProductCart";
+import {BusketInt} from "@/app/interfaces/busket";
+import {ProductCardSkel} from "@/components/skeleton/ProductCardSkel";
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const userData = useContext(SessionContext)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const [products, setProducts] = useState<CustomProductsInterface[] | undefined>([])
+    const [products, setProducts] = useState<BusketInt[] | undefined>([])
+
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
-        GetBusket(userData?.data?.user.id as string).then((res) => setProducts(res))
+        GetBusket(userData?.data?.user.id as string).then((res) => {
+            console.log(res)
+            setProducts(res)
+
+        })
+
     }, [userData?.data?.user.id]);
 
     return (
@@ -22,10 +29,13 @@ const page = () => {
                 <p>You have {products?.length} items in your cart. Ready to check out?</p>
             </div>
             <main className='w-full h-full '>
+                {!products ? <ProductCardSkel/> : products?.map((p, index) => (
+                    <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
+                                 userId={userData?.data?.user.id}/>))}
 
-                {products?.map((p, index) => (<ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
-                                                           userId={userData?.data?.user.id}/>))}
+
             </main>
+
 
         </section>
     )

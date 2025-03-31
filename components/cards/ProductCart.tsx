@@ -3,59 +3,46 @@ import {Card, CardContent, CardFooter, CardHeader} from "@/components/ui/card";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 
 import {useEffect, useState} from "react";
-import {getPrice, getPriceId} from "@/app/stripe/stripe";
+import {getPriceId} from "@/app/stripe/stripe";
 import {Skeleton} from "@/components/ui/skeleton";
 import CheckoutButton from "@/components/Buttons/CheckoutButton";
 import {Badge} from "@/components/ui/badge";
 import Image from "next/image";
+import {BusketInt} from "@/app/interfaces/busket";
 
-
-interface CartProps {
-    product_id: string;
-    product_name: string;
-    product_description: string | null;
-    product_imageUrl: string[] | undefined;
-    product_status: 'pending' | 'submitted' | 'cancelled';
-    MonthPrice: number | null;
-    YearPrice: number | null;
-    userId: string | undefined;
-}
 
 export const ProductCart = ({
-                                product_imageUrl = [],
+                                product_imageUrl,
+                                product_slogan,
+                                userId,
+                                product_MonthlyPrice,
+                                product_YearlyPrice,
                                 product_description,
                                 product_id,
                                 product_status,
 
-
                                 product_name,
-                            }: CartProps) => {
-    const [price, setPrice] = useState<number | null | undefined>(null);
+                            }: BusketInt) => {
+
     const [period, setPeriod] = useState<'month' | 'year'>("month"); // default to "month"
     const [loading, setLoading] = useState<boolean>(false);
     const [priceId, setPriceId] = useState<string | undefined>('')
 
     useEffect(() => {
-        const fetchPrice = async () => {
-            setLoading(true);
-            const fetchedPrice = await getPrice(product_id, period);
-            setPrice(fetchedPrice.Price);
-            setLoading(false);
-        };
+
         const getprId = async () => {
             const priceId = await getPriceId(product_id, period);
             setPriceId(priceId);
         }
 
 
-        fetchPrice();
         getprId()
     }, [period, product_id]);
 
     return (
         <Card className="grid grid-cols-3 w-full px-3 py-5  mx-auto relative">
             <Badge
-                className={`absolute top-5 right-5 ${product_status === 'pending' ? 'text-badge-text-pending bg-badge-bg-pending' : product_status === 'cancelled' ? 'text-badge-text-cancelled bg-badge-bg-cancelled' : 'text-badge-text-submitted bg-badge-bg-submitted'}`}>{product_status}</Badge>
+                className={`absolute top-5 right-5 ${product_status === 'pending' ? 'text-badge-text-pending bg-badge-bg-pending' : product_status === 'closed' ? 'text-badge-text-cancelled bg-badge-bg-cancelled' : 'text-badge-text-submitted bg-badge-bg-submitted'}`}>{product_status}</Badge>
             <CardHeader className="relative w-40 h-full flex justify-center">
                 {/*<div className='w-full h-full  mx-auto relative'>*/}
                 {/*    {product_imageUrl.length > 0 ? (*/}
@@ -88,14 +75,14 @@ export const ProductCart = ({
                             </SelectContent>
                         </Select>
                     </h2>
-                    <h1>Price: {loading ? "Loading..." : price ? `${(price / 100).toFixed(2)}$` : "Not available"}</h1>
+                    <h1>Price: {loading ? "Loading..." : period === 'month' ? product_MonthlyPrice.toFixed(2) : product_YearlyPrice.toFixed(2)}</h1>
 
                 </div>
             </CardContent>
             {product_status == 'pending' && (
                 <CardFooter className=' flex items-center'>
 
-                    {!priceId && !price && loading ? <Skeleton className='w-20 h-10'/> :
+                    {!priceId && loading ? <Skeleton className='w-20 h-10'/> :
                         <CheckoutButton price_id={priceId}/>}
                 </CardFooter>
             )}

@@ -1,5 +1,6 @@
 import supabase from "@/app/supabase/supabase.configuration";
 import {ProductsInterface} from "@/components/cards/ProductCard";
+import {BusketInt} from "@/app/interfaces/busket";
 
 export async function GetProducts() {
     // Fetch products from Supabase
@@ -29,13 +30,10 @@ export async function GetProducts() {
     });
 }
 
-export async function AddToCart(userId: string | undefined, productId: string, product_image: string, product_name: string, product_description: string | null) {
+export async function AddToCart(userId: string | undefined, productId: string | undefined) {
     const {error} = await supabase.from('busket').insert({
         userId: userId,
         productId: productId,
-        product_name: product_name,
-        product_image: product_image,
-        product_description: product_description,
         status: 'pending'
     })
     return error;
@@ -43,17 +41,22 @@ export async function AddToCart(userId: string | undefined, productId: string, p
 }
 
 export async function GetBusket(userId: string) {
-    const {data} = await supabase.from('busket').select('*').eq('userId', userId);
+    const {data} = await supabase.from('busket').select('*,products(title,image,description,slogan,M_price,Y_price)').eq('userId', userId);
+
     return data?.map((product) => {
         return {
+            userId: product.userId,
             product_id: product.productId,
-            product_name: product.product_name,
-            product_description: product.product_description,
-            product_imageUrl: product.product_image,
+            product_name: product.products.title,
+            product_description: product.products.description,
+            product_imageUrl: product.products.image,
+            product_slogan: product.products.slogan,
+            product_MonthlyPrice: product.products.M_price,
+            product_YearlyPrice: product.products.Y_price,
             product_status: product.status
 
 
-        }
+        } as BusketInt
     })
 }
 
