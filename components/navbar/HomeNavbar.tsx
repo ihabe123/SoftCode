@@ -10,7 +10,8 @@ import {useTheme} from "next-themes";
 
 const BrandFont = Quantico({
     weight: '700',
-    display: 'block'
+    display: 'block',
+    subsets: ['latin']
 });
 
 export const HomeNavbar = () => {
