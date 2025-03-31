@@ -7,18 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/favicon.ico" beforeDir="false" afterPath="$PROJECT_DIR$/app/favicon.ico" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/interfaces/busket.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/interfaces/busket.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/supabase/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/products.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Buttons/CheckoutButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/cards/ProductCart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCart.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/navbar/DashNavbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-    </list>
+    <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -285,7 +274,7 @@
       <workItem from="1743277520818" duration="11766000" />
       <workItem from="1743357175669" duration="2903000" />
       <workItem from="1743450139923" duration="1591000" />
-      <workItem from="1743452284802" duration="4298000" />
+      <workItem from="1743452284802" duration="4661000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />
