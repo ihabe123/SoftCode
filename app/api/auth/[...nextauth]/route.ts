@@ -76,5 +76,8 @@ export const authOptions: NextAuthOptions = {
     secret: process.env.NEXTAUTH_SECRET,
 };
 
-const handler = NextAuth(authOptions);
-export {handler as GET, handler as POST};
+const handler = (req: Request, res: Response) => NextAuth(req, res, authOptions);
+
+// Export the handler function for GET and POST requests
+export const GET = handler;
+export const POST = handler;
