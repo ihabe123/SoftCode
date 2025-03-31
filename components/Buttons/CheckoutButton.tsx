@@ -13,7 +13,7 @@ const CheckoutButton = ({price_id}: { price_id: string | undefined }) => {
     const finalUrl = `/api/checkout_sessions?userId=${userData?.data?.user.id}&name=${userData?.data?.user.name}&email=${userData?.data?.user.email}&priceId=${price_id}`
     return (
         <form action={finalUrl} method='POST'>
-            <Button type='submit'>Buy Now</Button>
+            <Button type='submit' size='lg'>Buy Now</Button>
         </form>
     );
 };

@@ -1,5 +1,5 @@
 export interface BusketInt {
-    userId: string;
+    userId: string | undefined;
     product_id: string;
     product_name: string;
     product_description: string;

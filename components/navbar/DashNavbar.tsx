@@ -10,7 +10,7 @@ import {SaveCompanyData} from "@/app/cookies/WriteData";
 import {ShoppingCart} from "lucide-react";
 import {CompanyContext} from "@/app/GlobalContext/user.context";
 import supabase from "@/app/supabase/supabase.configuration";
-import {GetBusket} from "@/app/supabase/products";
+import {getBusketItem} from "@/app/supabase/products";
 
 
 export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) => {
@@ -32,7 +32,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
 
             setLogo(companyData?.publicUrl);
             setName(companyData?.title)
-            GetBusket(userData?.data?.user.id as string).then((res) => setBusket(res?.length))
+            getBusketItem(userData.data.user.id).then((items) => setBusket(items))
 
             supabase
                 .channel("track_busket")
@@ -40,7 +40,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                     "postgres_changes",
                     {schema: "public", table: "busket", event: "*"},
                     (payload) => {
-                        GetBusket(userData?.data?.user.id as string).then((res) => setBusket(res?.length))
+                        getBusketItem(userData.data.user.id).then((items) => setBusket(items))
 
                     }
                 )
@@ -50,6 +50,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
         if (name && logo) {
             SaveCompanyData(name, logo);
         }
+
 
     }, [userData, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title]);
     return (

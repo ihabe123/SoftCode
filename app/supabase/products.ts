@@ -41,7 +41,7 @@ export async function AddToCart(userId: string | undefined, productId: string | 
 }
 
 export async function GetBusket(userId: string) {
-    const {data} = await supabase.from('busket').select('*,products(title,image,description,slogan,M_price,Y_price)').eq('userId', userId);
+    const {data} = await supabase.from('busket').select('*,products(title,image,description,slogan,M_price,Y_price)').eq('userId', userId).order("status", {ascending: false})
 
     return data?.map((product) => {
         return {
@@ -87,3 +87,12 @@ export interface ActivationKeyInt {
     activation_key: string
 }
 
+export async function DeleteProductFromBusket(userId: string | undefined, product_id: string | undefined) {
+    const {error} = await supabase.from('busket').update({'status': 'closed'}).eq('userId', userId).eq('productId', product_id);
+    return error;
+}
+
+export async function getBusketItem(userId: string | undefined) {
+    const {data} = await supabase.from('busket').select('*').eq('userId', userId).eq('status', 'pending');
+    return data?.length;
+}

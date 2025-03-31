@@ -9,6 +9,20 @@ import CheckoutButton from "@/components/Buttons/CheckoutButton";
 import {Badge} from "@/components/ui/badge";
 import Image from "next/image";
 import {BusketInt} from "@/app/interfaces/busket";
+import {Button} from "@/components/ui/button";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger
+} from "@/components/ui/alert-dialog";
+import {DeleteProductFromBusket} from "@/app/supabase/products";
+import {toast} from "sonner";
 
 
 export const ProductCart = ({
@@ -79,13 +93,38 @@ export const ProductCart = ({
 
                 </div>
             </CardContent>
-            {product_status == 'pending' && (
-                <CardFooter className=' flex items-center'>
 
-                    {!priceId && loading ? <Skeleton className='w-20 h-10'/> :
-                        <CheckoutButton price_id={priceId}/>}
-                </CardFooter>
-            )}
+            <CardFooter className=' flex items-center gap-4'>
+                {product_status == 'pending' && <CheckoutButton price_id={priceId}/>}
+
+                {!priceId && loading && <Skeleton className='w-20 h-10'/>}
+                {product_status === 'pending' && <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <Button size='lg' variant='destructive'>Cancel</Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                you may need this app
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={async () => {
+                                const error = await DeleteProductFromBusket(userId, product_id)
+                                if (error) toast.error(`permission denied : ${error.message}`)
+                                toast.success(`${product_name} has been removed from your busket successfully`)
+
+                            }}>Delete from busket</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>}
+
+
+            </CardFooter>
+
+
         </Card>
     );
 };

@@ -5,6 +5,7 @@ import {GetBusket} from "@/app/supabase/products";
 import {ProductCart} from "@/components/cards/ProductCart";
 import {BusketInt} from "@/app/interfaces/busket";
 import {ProductCardSkel} from "@/components/skeleton/ProductCardSkel";
+import supabase from "@/app/supabase/supabase.configuration";
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -15,10 +16,19 @@ const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
         GetBusket(userData?.data?.user.id as string).then((res) => {
-            console.log(res)
             setProducts(res)
-
         })
+        supabase.channel('track_busket').on('postgres_changes', {
+            event: '*',
+            table: 'busket',
+            schema: 'public'
+
+        }, (payload) => {
+            GetBusket(userData?.data?.user.id as string).then((res) => {
+                setProducts(res)
+            })
+        }).subscribe()
+
 
     }, [userData?.data?.user.id]);
 
