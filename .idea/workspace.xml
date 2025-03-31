@@ -7,7 +7,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec" />
+    <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
+      <change afterPath="$PROJECT_DIR$/app/nextAuth/nextAuthOptions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -274,7 +277,7 @@
       <workItem from="1743277520818" duration="11766000" />
       <workItem from="1743357175669" duration="2903000" />
       <workItem from="1743450139923" duration="1591000" />
-      <workItem from="1743452284802" duration="5445000" />
+      <workItem from="1743452284802" duration="6395000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />
@@ -381,6 +384,12 @@
           <url>file://$PROJECT_DIR$/components/navbar/DashNavbar.tsx</url>
           <line>55</line>
           <option name="timeStamp" value="22" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts</url>
+          <line>2</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="23" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
