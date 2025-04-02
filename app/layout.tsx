@@ -32,6 +32,7 @@ export default function RootLayout({
         <body
             className={`${InterFont.className} antialiasing`}
         >
+
         <ThemeProvider
             attribute="class"
             defaultTheme='dark'

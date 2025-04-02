@@ -9,6 +9,8 @@ import dayjs from "dayjs";
 import {DashNavbar} from "@/components/navbar/DashNavbar";
 import {CheckFirstTime, GetCompanyData} from "@/app/supabase/companies";
 import {CompanyContext} from "@/app/GlobalContext/user.context";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {ReactQueryDevtools} from "@tanstack/react-query-devtools";
 
 
 export default function DashboardLayout({
@@ -16,6 +18,7 @@ export default function DashboardLayout({
                                         }: {
     children: React.ReactNode;
 }) {
+    const queryClient = new QueryClient()
     const [isFirstTime, setIsFirstTime] = useState<boolean>(true);
     const [title, setTitle] = useState<string | undefined>(undefined);
     const [publicUrl, setPublicUrl] = useState<string | undefined>(undefined);
@@ -30,6 +33,7 @@ export default function DashboardLayout({
 
     useEffect(() => {
         if (data) {
+
             CheckFirstTime(data).then((res) => {
                 setIsFirstTime(res);
 
@@ -52,19 +56,23 @@ export default function DashboardLayout({
 
         <CompanyContext value={{title, publicUrl}}>
             <SidebarProvider className="w-full h-full " defaultOpen={false}>
-                {status === 'loading' ? (
-                    <Loading/>
-                ) : status === 'authenticated' && (
-                    <>
-                        <DashSidebar/>
-                        <main className="w-full h-full px-5 ">
-                            <SidebarInset className="">
-                                <DashNavbar isFirstTime={isFirstTime}/>
-                                {children}
-                            </SidebarInset>
-                        </main>
-                    </>
-                )}
+                <QueryClientProvider client={queryClient}>
+                    {status === 'loading' ? (
+                        <Loading/>
+                    ) : status === 'authenticated' && (
+                        <>
+                            <DashSidebar/>
+                            <main className="w-full h-full px-5 ">
+                                <SidebarInset className="">
+                                    <DashNavbar isFirstTime={isFirstTime}/>
+                                    {children}
+                                </SidebarInset>
+                            </main>
+                        </>
+                    )}
+                    <ReactQueryDevtools/>
+                </QueryClientProvider>
+
             </SidebarProvider>
         </CompanyContext>
     );
