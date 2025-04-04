@@ -7,6 +7,7 @@ import {Toaster} from "@/components/ui/sonner"
 import Loading from "@/app/loading";
 
 import Providers from "@/components/Providers";
+import {CustomReactQueryProvider} from "@/app/react-query/CustomReactQueryProvider";
 
 
 const InterFont = Inter({
@@ -41,14 +42,18 @@ export default function RootLayout({
 
         >
 
+
             <Suspense fallback={<Loading/>}>
                 <Providers>
-                    {children}
+                    <CustomReactQueryProvider>
+
+                        {children}
+                    </CustomReactQueryProvider>
                 </Providers>
             </Suspense>
 
 
-            <Toaster position='top-right'/>
+            <Toaster position='top-center'/>
         </ThemeProvider>
         </body>
         </html>

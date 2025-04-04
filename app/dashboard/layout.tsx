@@ -9,8 +9,7 @@ import dayjs from "dayjs";
 import {DashNavbar} from "@/components/navbar/DashNavbar";
 import {CheckFirstTime, GetCompanyData} from "@/app/supabase/companies";
 import {CompanyContext} from "@/app/GlobalContext/user.context";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
-import {ReactQueryDevtools} from "@tanstack/react-query-devtools";
+import {useQuery} from "@tanstack/react-query";
 
 
 export default function DashboardLayout({
@@ -18,8 +17,8 @@ export default function DashboardLayout({
                                         }: {
     children: React.ReactNode;
 }) {
-    const queryClient = new QueryClient()
-    const [isFirstTime, setIsFirstTime] = useState<boolean>(true);
+
+
     const [title, setTitle] = useState<string | undefined>(undefined);
     const [publicUrl, setPublicUrl] = useState<string | undefined>(undefined);
     const pathname = usePathname();
@@ -30,22 +29,30 @@ export default function DashboardLayout({
             redirect('/auth');
         },
     });
+    const isFirstTime = useQuery({
+        queryKey: ['isFirstTime'],
+        queryFn: () => CheckFirstTime(data),
+        staleTime: Infinity,
+
+    })
+    const CompanyData = useQuery({
+        queryKey: ['companyData'],
+        queryFn: () => GetCompanyData(data?.user.id),
+
+        staleTime: Infinity
+
+
+    })
+
+    useEffect(() => {
+        if (CompanyData.isSuccess) {
+            setTitle(CompanyData.data.title);
+            setPublicUrl(CompanyData.data.image);
+        }
+    }, [CompanyData.data, CompanyData.isSuccess]);
 
     useEffect(() => {
         if (data) {
-
-            CheckFirstTime(data).then((res) => {
-                setIsFirstTime(res);
-
-                if (!res) {
-                    GetCompanyData(data.user.id).then((res) => {
-                        setTitle(res?.title);
-                        setPublicUrl(res?.image);
-                    });
-                }
-
-            });
-
             // Check if session has expired
             const isExpired = dayjs(data.expires).isBefore(dayjs());
             if (isExpired) return redirect('/auth');
@@ -56,22 +63,21 @@ export default function DashboardLayout({
 
         <CompanyContext value={{title, publicUrl}}>
             <SidebarProvider className="w-full h-full " defaultOpen={false}>
-                <QueryClientProvider client={queryClient}>
-                    {status === 'loading' ? (
-                        <Loading/>
-                    ) : status === 'authenticated' && (
-                        <>
-                            <DashSidebar/>
-                            <main className="w-full h-full px-5 ">
-                                <SidebarInset className="">
-                                    <DashNavbar isFirstTime={isFirstTime}/>
-                                    {children}
-                                </SidebarInset>
-                            </main>
-                        </>
-                    )}
-                    <ReactQueryDevtools/>
-                </QueryClientProvider>
+
+                {status === 'loading' ? (
+                    <Loading/>
+                ) : status === 'authenticated' && (
+                    <>
+                        <DashSidebar/>
+                        <main className="w-full h-full px-5 ">
+                            <SidebarInset className="">
+                                <DashNavbar isFirstTime={isFirstTime.data}/>
+                                {children}
+                            </SidebarInset>
+                        </main>
+                    </>
+                )}
+
 
             </SidebarProvider>
         </CompanyContext>

@@ -1,6 +1,6 @@
 'use client';
 
-import {useContext, useEffect} from "react";
+import {useContext} from "react";
 import {SessionContext} from "next-auth/react";
 import {getProducts} from "@/app/stripe/stripe";
 import {ProductCard} from "@/components/cards/ProductCard";
@@ -11,11 +11,9 @@ const Page = () => {
     // const [products, setProducts] = useState<(CustomProductsInterface | undefined)[]>([]);
     const userData = useContext(SessionContext);
 
-    useEffect(() => {
 
-    }, []);
     const {data, isPending} = useQuery({
-        queryKey: ['products'],
+        queryKey: ['prod'],
         queryFn: () => getProducts()
     })
 

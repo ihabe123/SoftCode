@@ -2,7 +2,7 @@
 import {Card, CardContent, CardFooter, CardHeader} from "@/components/ui/card";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {getPriceId} from "@/app/stripe/stripe";
 import {Skeleton} from "@/components/ui/skeleton";
 import CheckoutButton from "@/components/Buttons/CheckoutButton";
@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import {DeleteProductFromBusket} from "@/app/supabase/products";
 import {toast} from "sonner";
+import {useQuery} from "@tanstack/react-query";
 
 
 export const ProductCart = ({
@@ -41,17 +42,23 @@ export const ProductCart = ({
     const [period, setPeriod] = useState<'month' | 'year'>("month"); // default to "month"
     const [loading, setLoading] = useState<boolean>(false);
     const [priceId, setPriceId] = useState<string | undefined>('')
-
-    useEffect(() => {
-
-        const getprId = async () => {
-            const priceId = await getPriceId(product_id, period);
-            setPriceId(priceId);
-        }
+    const PriceData = useQuery({
+        queryKey: ['price', period],
+        queryFn: () => getPriceId(product_id, period),
 
 
-        getprId()
-    }, [period, product_id]);
+    })
+    // useEffect(() => {
+    //
+    //
+    //     const getprId = async () => {
+    //         const priceId = await getPriceId(product_id, period);
+    //         setPriceId(priceId);
+    //     }
+    //
+    //
+    //     getprId()
+    // }, [period, product_id]);
 
     return (
         <Card className="grid grid-cols-3 w-full px-3 py-5  mx-auto relative">
@@ -79,7 +86,10 @@ export const ProductCart = ({
                 <div>
                     <h2 className="flex gap-3 items-center">
                         Subscription period:
-                        <Select onValueChange={setPeriod} defaultValue="month">
+                        <Select onValueChange={(e: 'month' | 'year') => {
+                            setPeriod(e);
+                            // PriceData.refetch()
+                        }} defaultValue="month">
                             <SelectTrigger className="w-[180px]">
                                 <SelectValue placeholder="Period"/>
                             </SelectTrigger>
@@ -89,18 +99,19 @@ export const ProductCart = ({
                             </SelectContent>
                         </Select>
                     </h2>
-                    <h1>Price: {loading ? "Loading..." : period === 'month' ? product_MonthlyPrice.toFixed(2) : product_YearlyPrice.toFixed(2)}</h1>
-
+                    <h1>Price: {PriceData.isPending ? "Loading..." : period === 'month' ? product_MonthlyPrice.toFixed(2) : product_YearlyPrice.toFixed(2)}</h1>
                 </div>
             </CardContent>
 
             <CardFooter className=' flex items-center gap-4'>
-                {product_status == 'pending' && <CheckoutButton price_id={priceId}/>}
+                {product_status == 'pending' &&
+                    <CheckoutButton price_id={PriceData.data} loading={PriceData.isPending}/>}
 
                 {!priceId && loading && <Skeleton className='w-20 h-10'/>}
                 {product_status === 'pending' && <AlertDialog>
                     <AlertDialogTrigger asChild>
-                        <Button size='lg' variant='destructive'>Cancel</Button>
+                        <Button size='lg' variant='destructive'
+                                loading={PriceData.isPending}>Cancel</Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
@@ -111,11 +122,12 @@ export const ProductCart = ({
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
+
+
                             <AlertDialogAction onClick={async () => {
                                 const error = await DeleteProductFromBusket(userId, product_id)
-                                if (error) toast.error(`permission denied : ${error.message}`)
-                                toast.success(`${product_name} has been removed from your busket successfully`)
-
+                                if (error) toast.error(`permission denied : ${error.message}`);
+                                toast.success(`${product_name} has been deleted successfully`)
                             }}>Delete from busket</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>

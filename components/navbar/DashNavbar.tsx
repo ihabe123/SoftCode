@@ -11,6 +11,7 @@ import {ShoppingCart} from "lucide-react";
 import {CompanyContext} from "@/app/GlobalContext/user.context";
 import supabase from "@/app/supabase/supabase.configuration";
 import {getBusketItem} from "@/app/supabase/products";
+import {useQuery, useQueryClient} from "@tanstack/react-query";
 
 
 export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) => {
@@ -23,8 +24,13 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     const [logo, setLogo] = useState<string | undefined>(undefined)
     const pathname = usePathname();
     const id = pathname.split("/")[2];
-
-
+    const queryClient = useQueryClient()
+    const busketItemsData = useQuery({
+        queryKey: ['busketItems'],
+        queryFn: () => getBusketItem(userData?.data?.user.id),
+        enabled: !!userData?.data?.user.id,
+        refetchInterval: false, refetchOnWindowFocus: false
+    })
     useEffect(() => {
 
         if (!isFirstTime && userData?.data?.user) {
@@ -32,7 +38,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
 
             setLogo(companyData?.publicUrl);
             setName(companyData?.title)
-            getBusketItem(userData.data.user.id).then((items) => setBusket(items))
+
 
             supabase
                 .channel("track_busket")
@@ -40,8 +46,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                     "postgres_changes",
                     {schema: "public", table: "busket", event: "*"},
                     (payload) => {
-                        getBusketItem(userData.data.user.id).then((items) => setBusket(items))
-
+                        queryClient.invalidateQueries(['busketItems']);
                     }
                 )
                 .subscribe()
@@ -52,7 +57,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
         }
 
 
-    }, [userData, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title]);
+    }, [userData, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title, queryClient]);
     return (
         <header
             className={`w-full py-5  h-[70px]  items-center bg-sidebar  flex  px-16 ${!isFirstTime ? 'justify-between' : 'justify-end'}`}>
@@ -66,18 +71,18 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
 
                 <Button onClick={() => {
                     setLoading(true);
-                    signOut({callbackUrl: '/sign-in'})
+                    signOut({callbackUrl: '/auth'})
                 }} loading={loading}>
                     SignOut
                 </Button>
-
-                <Button variant='ghost' size='icon' className='relative' onClick={() => {
-                    router.push(`/dashboard/${userData?.data?.user.id}/cart`)
-                }}>
-                    <ShoppingCart/>
-                    <div
-                        className='absolute -bottom-2 bg-black dark:bg-white text-white dark:text-black w-5 h-5 -right-2 rounded-full'>{busket}</div>
-                </Button>
+                {busketItemsData.isPending ? <Skeleton/> :
+                    <Button variant='ghost' size='icon' className='relative' onClick={() => {
+                        router.push(`/dashboard/${userData?.data?.user.id}/cart`)
+                    }}>
+                        <ShoppingCart/>
+                        <div
+                            className='absolute -bottom-2 bg-black dark:bg-white text-white dark:text-black w-5 h-5 -right-2 rounded-full'>{busketItemsData.data}</div>
+                    </Button>}
 
 
             </div>
