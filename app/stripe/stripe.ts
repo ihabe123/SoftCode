@@ -1,6 +1,7 @@
 'use server'
 
 import Stripe from "stripe";
+import {ProductsInterface} from "@/components/cards/ProductCard";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
@@ -34,7 +35,7 @@ export async function getProducts() {
                     YearPrice: yearlyPrice?.unit_amount
 
 
-                } as CustomProductsInterface | undefined;
+                } as ProductsInterface;
             }
 
         })
@@ -75,9 +76,9 @@ export async function getProductIdWithSession(sessionId: string) {
         return {productIds};
 
     } catch (error) {
-
-        console.error('Error retrieving product IDs:', error);
-        return {error: error.message || 'An error occurred'};
+        const e = error as Error;
+        console.error('Error retrieving product IDs:', e);
+        return {error: e.message || 'An error occurred'};
     }
 }
 

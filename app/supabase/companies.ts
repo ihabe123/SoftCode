@@ -16,8 +16,8 @@ export async function LoadCompanyData(id: string | undefined, name: string, logo
 
 }
 
-export async function CheckFirstTime(session: Session) {
-    const {data} = await supabase.from('companies').select('id').eq('id', session.user.id)
+export async function CheckFirstTime(session: Session | null) {
+    const {data} = await supabase.from('companies').select('id').eq('id', session?.user.id)
     return data?.length === 0;
 
 }
@@ -37,7 +37,7 @@ export async function CheckFirstTimeJWT(session: JWT) {
 
 }
 
-export async function GetCompanyData(userId: string) {
+export async function GetCompanyData(userId: string | undefined) {
     const {data} = await supabase.from('companies').select('company_name').eq('id', userId);
     const publicUrl = supabase.storage.from('companies_logo').getPublicUrl(`/${userId}`).data.publicUrl;
 

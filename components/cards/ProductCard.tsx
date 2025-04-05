@@ -5,17 +5,16 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {AddToCart} from "@/app/supabase/products";
 import {toast} from "sonner";
 import Image from "next/image";
-import {CustomProductsInterface} from "@/app/stripe/stripe";
 
 export interface ProductsInterface {
 
-    product_id: string,
+    product_id?: string,
     userId: string | undefined,
-    product_name: string,
-    product_description: string | null,
-    product_imageUrl: string[],
-    MonthPrice: number | null,
-    YearPrice: number | null,
+    product_name?: string,
+    product_description?: string | null,
+    product_imageUrl?: string[],
+    MonthPrice?: number | null,
+    YearPrice?: number | null
 
 
 }
@@ -30,10 +29,11 @@ export const ProductCard = ({
 
                                 userId,
 
-                            }: CustomProductsInterface) => {
+                            }: ProductsInterface) => {
 
 
     async function PutCart() {
+        if (!product_imageUrl?.length) return;
         await Promise.all(product_imageUrl.map(async (image) => {
             const error = await AddToCart(userId, product_id)
             if (error) {
@@ -45,7 +45,7 @@ export const ProductCard = ({
 
     }
 
-
+    if (!product_imageUrl?.length) return;
     return (
 
         <Card className="min-w-[350px]  shadow-lg rounded-2xl overflow-hidden p-4">
@@ -55,7 +55,8 @@ export const ProductCard = ({
                 <div className='w-full h-52  mx-auto relative'>
                     {product_imageUrl.length > 0 ? (
                         product_imageUrl.map((image, index) => (
-                            <Image src={image} key={index} alt={product_name} layout="fill" objectFit="cover"/>
+                            <Image src={image} key={index} alt={product_name as string} layout="fill"
+                                   objectFit="cover"/>
                         ))
                     ) : (
                         <Skeleton className='w-full h-full'/>

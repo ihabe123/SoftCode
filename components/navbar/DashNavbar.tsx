@@ -18,7 +18,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     const userData = useContext(SessionContext)
     const companyData = useContext(CompanyContext)
     const [loading, setLoading] = useState(false)
-    const [busket, setBusket] = useState<number | undefined>(0)
+
     const router = useRouter()
     const [name, setName] = useState<string | undefined>(undefined)
     const [logo, setLogo] = useState<string | undefined>(undefined)
@@ -46,7 +46,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                     "postgres_changes",
                     {schema: "public", table: "busket", event: "*"},
                     (payload) => {
-                        queryClient.invalidateQueries(['busketItems']);
+                        queryClient.invalidateQueries({queryKey: ['busketItems']});
                     }
                 )
                 .subscribe()

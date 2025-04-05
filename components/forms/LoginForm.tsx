@@ -7,18 +7,17 @@ import {useForm} from "react-hook-form";
 import {z} from "zod";
 import {emailLoginschema} from "@/app/schemas/zod.schema";
 import {zodResolver} from "@hookform/resolvers/zod";
-import EmailAuthInterface from "@/app/supabaseTypes/interfaces";
+import {EmailAuthInterface} from "@/app/supabaseTypes/interfaces";
 import * as React from "react";
 import {PuffLoader} from "react-spinners";
 
 
-
-
 interface LoginFormProps {
     loading: boolean;
-    action: (data:EmailAuthInterface)=> void;
+    action: (data: EmailAuthInterface) => void;
 }
-export const LoginForm = (props:LoginFormProps) => {
+
+export const LoginForm = (props: LoginFormProps) => {
 
 
     const formHook = useForm<z.infer<typeof emailLoginschema>>({
@@ -28,9 +27,6 @@ export const LoginForm = (props:LoginFormProps) => {
             password: ''
         }
     })
-
-
-
 
 
     return (

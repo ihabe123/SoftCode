@@ -15,15 +15,16 @@ import {useRouter} from "next/navigation";
 
 export const AdminLoginForm = () => {
     const [loading, setLoading] = useState<boolean>(false)
-const router=useRouter()
+    const router = useRouter()
+
     async function handleSubmit(data: z.infer<typeof AdminLoginSchema>) {
-      const t=  await signIn('credentials', {
+        const t = await signIn('credentials', {
             email: data.email,
             password: data.password,
 
         })
 
-        if(t.ok){
+        if (t?.ok) {
             router.push('/admin/dashbaord')
         }
     }
