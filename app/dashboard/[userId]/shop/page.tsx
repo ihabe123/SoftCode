@@ -13,18 +13,19 @@ const Page = () => {
 
 
     const {data, isPending} = useQuery({
-        queryKey: ['prod'],
-        queryFn: () => getProducts()
+        queryKey: ['products'],
+        queryFn: () => getProducts(),
+        staleTime: 1000 * 60 * 10
     })
 
 
     return (
         <section
             className="w-full h-full bg-sidebar grid gap-16 lg:grid-cols-3 py-5 md:grid-cols-2 sm:grid-cols-1 ">
-            {isPending && <ProductShopCartSkel/>}
-            {data?.map((p, index) => (
+            {isPending ? <ProductShopCartSkel/> : data?.map((p, index) => (
                 <ProductCard key={index} {...p} userId={userData?.data?.user.id}/>
             ))}
+
         </section>
     );
 };
