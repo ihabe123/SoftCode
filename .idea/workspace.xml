@@ -9,7 +9,13 @@
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/auth/[...nextauth]/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/checkout_sessions/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/checkout_sessions/route.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/shop/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/stripe/stripe.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/stripe/stripe.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/types/next-auth.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/types/next-auth.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/cards/ProductCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCard.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +288,8 @@
       <workItem from="1743772262568" duration="9468000" />
       <workItem from="1743806745847" duration="1827000" />
       <workItem from="1743859450381" duration="8186000" />
-      <workItem from="1743878173799" duration="2335000" />
+      <workItem from="1743878173799" duration="2656000" />
+      <workItem from="1743884471860" duration="5890000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />

@@ -5,16 +5,17 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {AddToCart} from "@/app/supabase/products";
 import {toast} from "sonner";
 import Image from "next/image";
+import {CustomProductsInterface} from "@/app/stripe/stripe";
 
 export interface ProductsInterface {
 
-    product_id: string | undefined,
+    product_id: string,
     userId: string | undefined,
     product_name: string,
     product_description: string | null,
     product_imageUrl: string[],
     MonthPrice: number | null,
-    YearPrice: number | null
+    YearPrice: number | null,
 
 
 }
@@ -29,7 +30,7 @@ export const ProductCard = ({
 
                                 userId,
 
-                            }: ProductsInterface) => {
+                            }: CustomProductsInterface) => {
 
 
     async function PutCart() {

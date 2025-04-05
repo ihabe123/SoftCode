@@ -5,11 +5,9 @@ import {GetBusket} from "@/app/supabase/products";
 import {ProductCart} from "@/components/cards/ProductCart";
 import supabase from "@/app/supabase/supabase.configuration";
 import {useQuery, useQueryClient} from "@tanstack/react-query";
-import {ProductCardSkel} from "@/components/skeleton/ProductCardSkel";
 import {Input} from "@/components/ui/input";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {useRouter} from "next/navigation";
-import {BusketInt} from "@/app/interfaces/busket";
 
 
 const page = () => {
@@ -17,9 +15,11 @@ const page = () => {
     const router = useRouter()
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const userData = useContext(SessionContext)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [status, setStatus] = useState<'pending' | 'submitted' | 'closed' | 'none'>('none')
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [search, setSearch] = useState<string>('')
-    const [modifiedData, setModifiedData] = useState<BusketInt[] | undefined>([])
+
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const queryClient = useQueryClient()
 
@@ -79,17 +79,7 @@ const page = () => {
                     </Select>
                 </div>
                 <section className='bg-sidebar/50 w-full h-full p-3 space-y-3'>
-                    {!modifiedData ? isPending ? <ProductCardSkel/> : data?.map((p, index) => (
 
-                            <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
-                                         userId={userData?.data?.user.id}/>))
-                        :
-                        modifiedData.map((p, index) => (
-                            <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
-                                         userId={userData?.data?.user.id}/>
-                        ))
-
-                    }
                     {searchProducts?.map((p, index) => (
                         <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
                                      userId={userData?.data?.user.id}/>

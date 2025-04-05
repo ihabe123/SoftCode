@@ -1,15 +1,17 @@
 'use server'
-import {stripe} from "@/app/api/checkout_sessions/route";
+
+import Stripe from "stripe";
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
 export interface CustomProductsInterface {
-
+    userId: string | undefined,
     product_id: string,
     product_name: string,
     product_description: string | null,
     product_imageUrl: string[],
     MonthPrice: number | null,
     YearPrice: number | null
-
 
 }
 
@@ -32,7 +34,7 @@ export async function getProducts() {
                     YearPrice: yearlyPrice?.unit_amount
 
 
-                } as CustomProductsInterface;
+                } as CustomProductsInterface | undefined;
             }
 
         })

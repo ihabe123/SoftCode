@@ -2,7 +2,7 @@ import {NextRequest, NextResponse} from 'next/server'
 import {headers} from 'next/headers'
 import Stripe from 'stripe'
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
 export async function POST(req: NextRequest) {
     const userId = req.nextUrl.searchParams.get("userId");
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         console.log("Session metadata:", session.metadata);
 
         return NextResponse.redirect(session.url!, 303)
-    } catch (err) {
+    } catch (err: any) {
         console.error("Error creating checkout session:", err);
         return NextResponse.json(
             {error: err.message},
@@ -58,3 +58,5 @@ export async function POST(req: NextRequest) {
         );
     }
 }
+
+
