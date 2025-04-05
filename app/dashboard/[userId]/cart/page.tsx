@@ -1,5 +1,5 @@
 'use client'
-import {useContext, useEffect, useState} from "react";
+import {useContext, useEffect, useMemo, useState} from "react";
 import {SessionContext} from "next-auth/react";
 import {GetBusket} from "@/app/supabase/products";
 import {ProductCart} from "@/components/cards/ProductCart";
@@ -18,9 +18,9 @@ const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const userData = useContext(SessionContext)
     const [status, setStatus] = useState<'pending' | 'submitted' | 'closed' | 'none'>('none')
+    const [search, setSearch] = useState<string>('')
     const [modifiedData, setModifiedData] = useState<BusketInt[] | undefined>([])
     // eslint-disable-next-line react-hooks/rules-of-hooks
-
     const queryClient = useQueryClient()
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -47,17 +47,15 @@ const page = () => {
     }, [queryClient, userData?.data?.user.id]);
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    useEffect(() => {
+    const searchProducts = useMemo(() => {
+        return data?.filter((p) => {
+            const matchesSearch = p.product_name.toLowerCase().includes(search.toLowerCase())
+            const matchesStatus = status === 'none' || p.product_status === status
+            return matchesSearch && matchesStatus
+        })
+    }, [data, search, status])
 
-        router.replace(`?status=${status}`);
-        const newData = data?.filter((product) => product.product_status === status);
 
-        queryClient.setQueryData(['busket', status], newData);
-        const rd: BusketInt[] | undefined = queryClient.getQueryData(['busket', status])
-        setModifiedData(rd)
-
-
-    }, [setStatus, status]);
     return (
         <section className='w-full min-h-screen bg-sidebar p-3'>
             <div className='space-y-4 my-4'>
@@ -67,8 +65,8 @@ const page = () => {
             </div>
             <main className='w-full h-full '>
                 <div className='flex m-4 justify-between'>
-                    <Input placeholder='search by name' className='w-1/4'/>
-                    <Select onValueChange={setStatus} defaultValue='none'>
+                    <Input placeholder='search by name' className='w-1/4' onChange={(e) => setSearch(e.target.value)}/>
+                    <Select onValueChange={(e: typeof status) => setStatus(e)} defaultValue='none'>
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="status"/>
                         </SelectTrigger>
@@ -92,8 +90,12 @@ const page = () => {
                         ))
 
                     }
+                    {searchProducts?.map((p, index) => (
+                        <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
+                                     userId={userData?.data?.user.id}/>
+                    ))}
 
-                    {modifiedData?.length === 0 && <h1>No result</h1>}
+
                 </section>
 
 
