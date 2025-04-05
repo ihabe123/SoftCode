@@ -20,7 +20,7 @@ const page = () => {
 
     async function LoginGoogle() {
         setloading1(true)
-        const res = await signIn('google', {callbackUrl: `http://localhost:3000/dashboard/`})
+        const res = await signIn('google', {callbackUrl: `https://${process.env.NEXTAUTH_URL}/dashboard/`})
 
         if (res?.error) return toast.error(res.error)
         setloading1(false)
@@ -28,7 +28,7 @@ const page = () => {
 
     async function loginGithub() {
         setLoading(true);
-        const res = await signIn('github', {callbackUrl: `http://localhost:3000/dashboard/`})
+        const res = await signIn('github', {callbackUrl: `https://${process.env.NEXTAUTH_URL}/dashboard/`})
         if (res?.error) return toast.error(res.error);
         setloading1(false)
     }
