@@ -45,6 +45,9 @@ export default function DashboardLayout({
     })
 
     useEffect(() => {
+        if (isFirstTime.data) {
+            redirect(`/dashboard/${data?.user.id}/complete-login`)
+        }
         if (CompanyData.isSuccess) {
             setTitle(CompanyData.data.title);
             setPublicUrl(CompanyData.data.image);
