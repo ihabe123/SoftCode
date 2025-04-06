@@ -80,10 +80,10 @@ const page = () => {
                 </div>
                 <section className='bg-sidebar/50 w-full h-full p-3 space-y-3'>
 
-                    {searchProducts?.map((p, index) => (
+                    {searchProducts?.length !== 0 ? searchProducts?.map((p, index) => (
                         <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
                                      userId={userData?.data?.user.id}/>
-                    ))}
+                    )) : <h1 className='text-center mt-10 text-xl font-bold'>No result here</h1>}
 
 
                 </section>
