@@ -38,14 +38,14 @@ export default function DashboardLayout({
     const CompanyData = useQuery({
         queryKey: ['companyData'],
         queryFn: () => GetCompanyData(data?.user.id),
-
+        enabled: isFirstTime.data,
         staleTime: Infinity
 
 
     })
 
     useEffect(() => {
-        if (isFirstTime.data) {
+        if (isFirstTime.data === true) {
             redirect(`/dashboard/${data?.user.id}/complete-login`)
         }
         if (CompanyData.isSuccess) {
@@ -56,7 +56,7 @@ export default function DashboardLayout({
 
     useEffect(() => {
         if (data) {
-            // Check if session has expired
+
             const isExpired = dayjs(data.expires).isBefore(dayjs());
             if (isExpired) return redirect('/auth');
         }
