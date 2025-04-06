@@ -32,13 +32,14 @@ export default function DashboardLayout({
     const isFirstTime = useQuery({
         queryKey: ['isFirstTime'],
         queryFn: () => CheckFirstTime(data),
+        enabled: !!data?.user.id,
         staleTime: Infinity,
 
     })
     const CompanyData = useQuery({
         queryKey: ['companyData'],
         queryFn: () => GetCompanyData(data?.user.id),
-        enabled: isFirstTime.data,
+        enabled: !!data?.user.id && isFirstTime.data === false,
         staleTime: Infinity
 
 
@@ -52,7 +53,7 @@ export default function DashboardLayout({
             setTitle(CompanyData.data.title);
             setPublicUrl(CompanyData.data.image);
         }
-    }, [CompanyData.data, CompanyData.isSuccess]);
+    }, [CompanyData.data, CompanyData.isSuccess, data?.user.id, isFirstTime.data]);
 
     useEffect(() => {
         if (data) {

@@ -1,8 +1,8 @@
 'use client'
 
 
-import {useRouter} from "next/navigation";
-import {useContext, useState} from "react";
+import {redirect, useRouter} from "next/navigation";
+import {useState} from "react";
 
 
 import {Input} from "@/components/ui/input";
@@ -17,16 +17,22 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {Button} from "@/components/ui/button";
 import Image from "next/image";
 import {toast} from "sonner";
-import {SessionContext} from "next-auth/react";
+import {useSession} from "next-auth/react";
 import {Textarea} from "@/components/ui/textarea";
+import {useQueryClient} from "@tanstack/react-query";
 
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [loading, setLoading] = useState<boolean>(false)
+    const queryClient = useQueryClient()
+    const data: boolean | undefined = queryClient.getQueryData(['isFirstTime'])
 
 // eslint-disable-next-line react-hooks/rules-of-hooks
-    const userData = useContext(SessionContext)
+    const userData = useSession()
+    if (!data) {
+        return redirect(`/dashboard/${userData.data?.user.id}`)
+    }
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter()
     // eslint-disable-next-line react-hooks/rules-of-hooks

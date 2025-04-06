@@ -9,6 +9,10 @@
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(auth)/auth/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/auth/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/complete-login/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/complete-login/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -283,7 +287,8 @@
       <workItem from="1743859450381" duration="8186000" />
       <workItem from="1743878173799" duration="2656000" />
       <workItem from="1743884471860" duration="10146000" />
-      <workItem from="1743897427167" duration="815000" />
+      <workItem from="1743897427167" duration="1144000" />
+      <workItem from="1743938249890" duration="1437000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />

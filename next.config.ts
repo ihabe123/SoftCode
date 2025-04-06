@@ -19,7 +19,8 @@ const nextConfig: NextConfig = {
     env: {
         SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
         SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        JWT_SECRET: process.env.JWT_TOKEN
+        JWT_SECRET: process.env.JWT_TOKEN,
+
     },
     eslint: {
         ignoreDuringBuilds: true
