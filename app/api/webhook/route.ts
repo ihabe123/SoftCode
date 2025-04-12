@@ -23,8 +23,6 @@ export async function POST(req: NextRequest) {
     if (event.type === 'checkout.session.completed') {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.metadata?.userId;
-        const name = session.metadata?.name;
-        const email = session.metadata?.email;
         const subscriptionId = session.subscription as string;
 
         if (!userId) {
@@ -44,8 +42,6 @@ export async function POST(req: NextRequest) {
             const {error} = await supabase.from("subscriptions").insert([
                 {
                     userId,
-                    name,
-                    email,
                     start: new Date(currentPeriodStart * 1000).toISOString(),
                     period: interval,
                     end: new Date(currentPeriodEnd * 1000).toISOString(),
