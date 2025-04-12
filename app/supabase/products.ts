@@ -2,6 +2,7 @@ import supabase from "@/app/supabase/supabase.configuration";
 import {ProductsInterface} from "@/components/cards/ProductCard";
 import {BusketInt} from "@/app/interfaces/busket";
 import{ProductDetails} from "../interfaces/product_detail";
+import { ProductPurshasedInt } from "../interfaces/product_purchased";
 
 export async function GetProducts() {
     
@@ -133,4 +134,25 @@ if(productId){
         
     }
 
+}
+
+export async function getPurchasedProduct(userId:string|undefined){
+    if(userId){
+        const {data} = await supabase.from('subscriptions').select('*,products(title,image,description,slogan,M_price,Y_price)').eq('userId',userId);
+        return data?.map((product) => {
+            return {
+                userId : product.userId,
+                product_id: product.product_id,
+                product_name: product.products.title,
+                product_imageUrl: product.products.image,
+                activation_key: product.activation_key,
+                created_at: product.start,
+                period: product.period,
+                end: product.end,
+
+            }as ProductPurshasedInt
+
+        })
+
+    }
 }

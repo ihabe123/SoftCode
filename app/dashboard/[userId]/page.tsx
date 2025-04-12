@@ -4,6 +4,10 @@ import {useContext, useEffect} from "react";
 import {redirect, useParams} from "next/navigation";
 import {CheckFirstTime} from "@/app/supabase/companies";
 import {SessionContext} from "next-auth/react";
+import { useQuery } from "@tanstack/react-query";
+import { get } from "http";
+import { getPurchasedProduct } from "@/app/supabase/products";
+import AppPurchasedCard from "@/components/cards/AppPurchasedCard";
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -22,13 +26,25 @@ const page = () => {
             })
         }
     }, [data?.data]);
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const {data:PurchasedApps} = useQuery({
+        queryKey:['purchasedApps'],
+        queryFn: ()=> getPurchasedProduct(userId?.toString()),
+    })
 
     return (
-        <section className='flex  w-full justify-center  min-h-[calc(100vh-70px)]  bg-sidebar '>
+        <section className='  w-full  min-h-[calc(100vh-70px)]  bg-sidebar '>
 
             <h1 className='text-4xl font-bold'> Welcome <span className='capitalize'>{data?.data?.user?.name}</span>
             </h1>
             <p>{data?.data?.user.id}</p>
+            <main className="flex p-5 m-5 w-full h-full border">
+          {PurchasedApps?.map((app,index) => {
+            return (
+                <AppPurchasedCard data={app} key={index} />
+            )
+          })}
+            </main>
         </section>
     )
 }
