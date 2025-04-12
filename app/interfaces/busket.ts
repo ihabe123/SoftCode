@@ -8,5 +8,7 @@ export interface BusketInt {
     product_MonthlyPrice: number,
     product_YearlyPrice: number,
     product_status: 'pending' | 'submitted' | 'closed',
+    created_at: string,
+    closed_at: string,
 
 }

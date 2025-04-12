@@ -1,9 +1,10 @@
 import supabase from "@/app/supabase/supabase.configuration";
 import {ProductsInterface} from "@/components/cards/ProductCard";
 import {BusketInt} from "@/app/interfaces/busket";
+import{ProductDetails} from "../interfaces/product_detail";
 
 export async function GetProducts() {
-    // Fetch products from Supabase
+    
     const {data: products, error: productsError} = await supabase
         .from('products')
         .select('*');
@@ -17,7 +18,7 @@ export async function GetProducts() {
         .list();
     if (imagesError) {
         console.error('Error fetching images:', imagesError.message);
-        return products; // Return products without images if there's an error
+        return products; 
     }
     return products.map(product => {
         const productImage = images.find(img => img.name.startsWith(product.id));
@@ -34,7 +35,8 @@ export async function AddToCart(userId: string | undefined, productId: string | 
     const {error} = await supabase.from('busket').insert({
         userId: userId,
         productId: productId,
-        status: 'pending'
+        status: 'pending',
+        created_at: new Date().toISOString(),
     })
     return error;
 
@@ -53,7 +55,9 @@ export async function GetBusket(userId: string) {
             product_slogan: product.products.slogan,
             product_MonthlyPrice: product.products.M_price,
             product_YearlyPrice: product.products.Y_price,
-            product_status: product.status
+            product_status: product.status,
+            created_at: product.products.created_at,
+            closed_at: product.products.closed_at,
 
 
         } as BusketInt
@@ -88,11 +92,45 @@ export interface ActivationKeyInt {
 }
 
 export async function DeleteProductFromBusket(userId: string | undefined, product_id: string | undefined) {
-    const {error} = await supabase.from('busket').update({'status': 'closed'}).eq('userId', userId).eq('productId', product_id);
+    let error = ''
+    const b = await supabase.from('busket').select('*').eq('userId', userId).eq('productId', product_id).eq('status', 'pending');
+    if (b.error) {
+        error = 'product already exists in your busket , please continue your purchase';
+    } else {
+        const u = await supabase.from('busket').update({
+            'status': 'closed',
+            'closed_at': new Date().toISOString()
+        }).eq('userId', userId).eq('productId', product_id);
+        if (u.error) {
+            error = u.error.message;
+        }
+    }
+
     return error;
 }
 
 export async function getBusketItem(userId: string | undefined) {
     const {data} = await supabase.from('busket').select('*').eq('userId', userId).eq('status', 'pending');
     return data?.length;
+}
+
+export async function getProductDetails(productId:string|undefined){
+if(productId){
+  const {data} = await supabase.from('product_detail').select('*,products(title,image,description,slogan,M_price,Y_price)').eq('product_id',productId);
+
+  return data?.map((product) => {
+    return {
+        product_id: product.product_id,
+        product_name: product.products.title,
+        product_description: product.products.description,
+        product_imageUrl: product.products.image,
+        MonthPrice: product.products.M_price,
+        YearPrice: product.products.Y_price,
+        details: product.details,
+    } as ProductDetails;
+  });
+
+        
+    }
+
 }

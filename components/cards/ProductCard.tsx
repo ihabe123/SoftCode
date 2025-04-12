@@ -5,6 +5,8 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {AddToCart} from "@/app/supabase/products";
 import {toast} from "sonner";
 import Image from "next/image";
+import Link from "next/link";
+
 
 export interface ProductsInterface {
 
@@ -89,7 +91,7 @@ export const ProductCard = ({
             </CardContent>
 
             <CardFooter className="p-4">
-                <Button className="w-full  transition" onClick={PutCart}>Add to Cart</Button>
+                <Button className="w-full  transition" asChild><Link href={`product/${product_id}`}>See more</Link></Button>
             </CardFooter>
         </Card>
 

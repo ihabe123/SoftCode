@@ -47,8 +47,8 @@ export const HomeNavbar = () => {
                         <SheetHeader>
                             <SheetTitle>Menu Options:</SheetTitle>
                         </SheetHeader>
-                        <Button size="lg">Sign Up</Button>
-                        <Button variant="outline" size="lg">Sign In</Button>
+                        
+                        <Button variant="outline" size="lg"  asChild><Link href='/auth'>Sign In</Link></Button>
 
                         <Button onClick={toggleTheme} size="icon">
                             {theme === 'dark' ? <Sun/> : <Moon/>}

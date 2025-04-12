@@ -8,8 +8,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2367b565-98ab-4795-ae97-87c8501c5f9e" name="Changes" comment="change 17 dec">
+      <change afterPath="$PROJECT_DIR$/app/dashboard/[userId]/product/[productId]/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/DatatableCart.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/dashboard/[userId]/cart/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/interfaces/busket.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/interfaces/busket.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/supabase/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/supabase/products.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/cards/ProductCart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/cards/ProductCart.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,8 +24,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTTP Request" />
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -285,7 +289,9 @@
       <workItem from="1743878173799" duration="2656000" />
       <workItem from="1743884471860" duration="10146000" />
       <workItem from="1743897427167" duration="1144000" />
-      <workItem from="1743938249890" duration="2197000" />
+      <workItem from="1743938249890" duration="2536000" />
+      <workItem from="1743954852559" duration="6164000" />
+      <workItem from="1744033968973" duration="4936000" />
     </task>
     <task id="LOCAL-00001" summary="New project with supbase">
       <option name="closed" value="true" />

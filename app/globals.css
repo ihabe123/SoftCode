@@ -4,13 +4,14 @@
 
 html, body {
     overflow-x: hidden;
+    background-color: #020617;
 }
 
 @layer base {
     :root {
-        --background: #0A0F1E;
+        --background: #020617;
         --radius: 0.5rem;
-        --sidebar-background: 0 0% 98%;
+        --sidebar-background: #020617;
         --sidebar-foreground: 240 5.3% 26.1%;
         --sidebar-primary: 240 5.9% 10%;
         --sidebar-primary-foreground: 0 0% 98%;
@@ -21,9 +22,9 @@ html, body {
     }
 
     .dark {
-        --background: #101010;
+        --background: #020617;
         --foreground: #FFFFFF;
-        --sidebar-background: 240 5.9% 10%;
+        --sidebar-background: #020617;
         --sidebar-foreground: 240 4.8% 95.9%;
         --sidebar-primary: 224.3 76.3% 48%;
         --sidebar-primary-foreground: 0 0% 100%;

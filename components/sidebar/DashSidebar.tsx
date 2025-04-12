@@ -37,7 +37,7 @@ export const DashSidebar = () => {
     const {state, toggleSidebar} = useSidebar()
     return (
         <Sidebar collapsible='icon' variant='inset'
-                 className={`overflow-hidden py-5 ${state === 'expanded' && 'border-r'} `}>
+                 className={`overflow-hidden bg-background py-5 ${state === 'expanded' && 'border-r'} `}>
             <SidebarHeader>
                 <h1 className={`${BrandFont.className} text-4xl text-black mt-3 dark:text-white  mx-auto font-bold overflow-hidden`}>
                     {state === 'expanded' ? 'SoftCode' : 'SC'}
