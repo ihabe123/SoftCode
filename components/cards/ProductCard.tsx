@@ -58,7 +58,7 @@ export const ProductCard = ({
                     {product_imageUrl.length > 0 ? (
                         product_imageUrl.map((image, index) => (
                             <Image src={image} key={index} alt={product_name as string} layout="fill"
-                                   objectFit="cover"/>
+                                   objectFit='contain' className="rounded-xl"/>
                         ))
                     ) : (
                         <Skeleton className='w-full h-full'/>

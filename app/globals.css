@@ -57,7 +57,7 @@ html, body {
 }
 
 .DropDownMenuContent {
-    @apply dark:bg-sidebar-foreground/20 w-[300px] mt-3;
+    @apply dark:bg-sidebar-foreground/20 md:w-[300px] w-screen mt-3;
 }
 
 .HeroButton {

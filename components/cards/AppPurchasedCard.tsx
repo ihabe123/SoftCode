@@ -13,7 +13,7 @@ type CardProps = {
 const AppPurchasedCard = ({data}:CardProps) => {
     const today = dayjs().startOf('day');
   return (
-    <Card className="p-3 w-[400px]">
+    <Card className="p-3 md:w-[400px] w-full max-md:mx-auto">
         <CardHeader className="relative p-4">
             <Badge className="absolute top-0 right-0">{!data ? <Skeleton/> : today.isSame(data.end)|| today.isAfter(data.end) ? 'terminated' : 'activated'}</Badge>
             <div className="flex items-center gap-5">

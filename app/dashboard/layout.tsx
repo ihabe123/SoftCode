@@ -66,14 +66,14 @@ export default function DashboardLayout({
     return (
 
         <CompanyContext value={{title, publicUrl}}>
-            <SidebarProvider className="w-full h-full " defaultOpen={false}>
+            <SidebarProvider className="w-screen h-full " defaultOpen={false}>
 
                 {status === 'loading' ? (
                     <Loading/>
                 ) : status === 'authenticated' && (
                     <>
                         <DashSidebar/>
-                        <main className="w-full h-full px-5 ">
+                        <main className="w-full  h-full  ">
                             <SidebarInset className="">
                                 <DashNavbar isFirstTime={isFirstTime.data}/>
                                 {children}

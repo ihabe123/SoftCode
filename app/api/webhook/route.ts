@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         const body = await req.text();
         event = stripe.webhooks.constructEvent(body, sig!, endpointSecret);
     } catch (err) {
-        console.error("❌ Webhook signature verification failed.", err);
+        console.error(" Webhook signature verification failed.", err);
         return new NextResponse("Webhook signature verification failed", {status: 400});
     }
 
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
         const subscriptionId = session.subscription as string;
 
         if (!userId) {
-            console.error("⚠️ No userId found in metadata");
+            console.error(" No userId found in metadata");
             return new NextResponse("No userId found", {status: 400});
         }
 
@@ -51,24 +51,24 @@ export async function POST(req: NextRequest) {
             ]);
 
             if (error) {
-                console.error("❌ Error inserting subscription:", error);
+                console.error(" Error inserting subscription:", error);
                 return new NextResponse(`Supabase Error: ${error.message}`, {status: 500});
             }
 
             // Update busket status
             const {error: updateError} = await supabase.from("busket")
                 .update({status: "submitted"})
-                .match({userId, productId: productId});
+                .match({userId, productId: productId,status: "pending"});
 
             if (updateError) {
-                console.error("❌ Error updating busket:", updateError);
+                console.error(" Error updating busket:", updateError);
                 return new NextResponse(`Supabase Error: ${updateError.message}`, {status: 500});
             }
 
-            console.log("✅ Subscription processed successfully for user:", userId);
+            console.log(" Subscription processed successfully for user:", userId);
         } catch (error: unknown) {
             if (error instanceof Error) {
-                console.error("❌ Error during subscription processing:", error.message);
+                console.error(" Error during subscription processing:", error.message);
                 return new NextResponse(`Processing Error: ${error.message}`, {status: 500});
             }
         }

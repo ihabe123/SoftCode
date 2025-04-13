@@ -33,12 +33,12 @@ const page = () => {
     })
 
     return (
-        <section className='  w-full  min-h-[calc(100vh-70px)]  bg-sidebar '>
+        <section className='   w-full border  min-h-[calc(100vh-70px)]  bg-sidebar '>
 
             <h1 className='text-4xl font-bold'> Welcome <span className='capitalize'>{data?.data?.user?.name}</span>
             </h1>
             <p>{data?.data?.user.id}</p>
-            <main className="flex p-5 m-5 w-full h-full border">
+            <main className=" p-5 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4    w-full h-full ">
           {PurchasedApps?.map((app,index) => {
             return (
                 <AppPurchasedCard data={app} key={index} />

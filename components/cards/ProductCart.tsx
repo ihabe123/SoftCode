@@ -53,16 +53,16 @@ export const ProductCart = ({
 
 
     return (
-        <Card className="grid grid-cols-3 w-full px-3 py-5  mx-auto relative">
+        <Card className="grid grid-cols-3  w-full px-3 py-5  mx-auto relative">
             <Badge
                 className={`absolute top-5 right-5 ${product_status === 'pending' ? 'text-badge-text-pending bg-badge-bg-pending' : product_status === 'closed' ? 'text-badge-text-cancelled bg-badge-bg-cancelled' : 'text-badge-text-submitted bg-badge-bg-submitted'}`}>{product_status}</Badge>
-            <CardHeader className="relative w-40 h-full flex justify-center">
+            <CardHeader className="relative md:w-40 w-26 h-full flex justify-center">
 
-                {product_imageUrl ? <Image src={product_imageUrl} alt={product_name} fill/> : <Skeleton/>}
+                {product_imageUrl ? <Image src={product_imageUrl} alt={product_name} fill objectFit="contain" /> : <Skeleton/>}
 
             </CardHeader>
             <CardContent className="space-y-3">
-                <h1 className="text-3xl font-bold">{product_name}</h1>
+                <h1 className="md:text-3xl font-bold text-2xl">{product_name}</h1>
                 <p className="text-sm text-slate-500">{product_description}</p>
                 <div>
                     <h2 className="flex gap-3 items-center w-full">
