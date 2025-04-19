@@ -7,6 +7,7 @@ import {toast} from "sonner";
 import {signIn} from "next-auth/react";
 
 import {LoginButton} from "@/components/Buttons/LoginButton";
+import { signInWithGoogle } from "@/app/supabase/auth/auth";
 
 
 const page = () => {
@@ -22,9 +23,10 @@ const page = () => {
         setloading1(true)
 
 
-        const res = await signIn('google', {callbackUrl: `/dashboard/`})
+        // const res = await signIn('google', {callbackUrl: `/dashboard/`})
+        const res = await signInWithGoogle()
 
-        if (res?.error) return toast.error(res.error)
+        if (res?.error) return toast.error(res.error.message)
 
 
         setloading1(false)

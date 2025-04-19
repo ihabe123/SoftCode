@@ -10,7 +10,7 @@ export default {
     theme: {
         extend: {
             colors: {
-                dark: '#0d0d0d',
+                dark: '#000000',
                 min: '#1f1f1f',
                 max: '#4a4a4a',
 

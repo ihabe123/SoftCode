@@ -1,11 +1,12 @@
 'use client';
 
 import {useContext} from "react";
-import {SessionContext} from "next-auth/react";
+
 import {getProducts} from "@/app/stripe/stripe";
 import {ProductCard, ProductsInterface} from "@/components/cards/ProductCard";
 import {useQuery} from "@tanstack/react-query";
 import {ProductShopCartSkel} from "@/components/skeleton/ProductShopCartSkel";
+import { SessionContext } from "@/app/GlobalContext/sessionContext";
 
 const Page = () => {
     // const [products, setProducts] = useState<(CustomProductsInterface | undefined)[]>([]);
@@ -24,7 +25,7 @@ const Page = () => {
             className="w-full h-full bg-sidebar grid gap-16 lg:grid-cols-3 py-5 md:grid-cols-2 sm:grid-cols-1 ">
             {isPending ?
                 <ProductShopCartSkel/> : data?.map((p: ProductsInterface | undefined, index) => (
-                    <ProductCard key={index} {...p} userId={userData?.data?.user.id}/>
+                    <ProductCard key={index} {...p} userId={userData?.session?.user.id}/>
                 ))}
 
         </section>

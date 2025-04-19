@@ -8,6 +8,7 @@ import Loading from "@/app/loading";
 
 import Providers from "@/components/Providers";
 import {CustomReactQueryProvider} from "@/app/react-query/CustomReactQueryProvider";
+import { SessionContext } from "./GlobalContext/sessionContext";
 
 
 const InterFont = Inter({
@@ -43,7 +44,9 @@ export default function RootLayout({
         >
 
 
+
             <Suspense fallback={<Loading/>}>
+           
                 <Providers>
                     <CustomReactQueryProvider>
 

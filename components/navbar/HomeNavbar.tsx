@@ -35,7 +35,7 @@ export const HomeNavbar = () => {
     }
 
     return (
-        <header className="w-screen h-[75px] md:px-20 px-10 py-5 flex items-center justify-between ">
+        <header className="w-full h-[75px] md:px-20 px-10 py-5 z-50 flex items-center justify-between bg-transparent">
             <h1 className={`md:text-4xl text-2xl text-white ${BrandFont.className}`}>SoftCode</h1>
 
             {isMobile ? (

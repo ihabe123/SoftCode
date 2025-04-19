@@ -5,9 +5,10 @@ import { Skeleton } from "../ui/skeleton";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import { useContext } from "react";
-import {SessionContext} from "next-auth/react";
+
 import { AddToCart } from "@/app/supabase/products";
 import { toast } from "sonner";
+import { SessionContext } from "@/app/GlobalContext/sessionContext";
 type ProductPresentationCardProps = {
     data: ProductDetails[]|undefined;
    
@@ -18,7 +19,7 @@ const ProductPresentationCard = ({data}:ProductPresentationCardProps) => {
   async function PutCart() {
     if (!data) return;
     await Promise.all(data.map(async (product) => {
-        const error = await AddToCart(userData?.data?.user.id, product.product_id)
+        const error = await AddToCart(userData?.session?.user.id, product.product_id)
         if (error) {
             toast.error(error.message)
         } else {

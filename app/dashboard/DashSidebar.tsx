@@ -27,13 +27,16 @@ import {
     DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import {useRouter} from "next/navigation";
-import {SessionContext} from "next-auth/react";
+import { SessionContext } from "@/app/GlobalContext/sessionContext";
+
+
 
 
 export const DashSidebar = () => {
-    const data = useContext(SessionContext)
+    const {session} = useContext(SessionContext)
+    
     const router = useRouter()
-    const userId = data?.data?.user.id;
+    const userId = session?.user.id;
     const {state, toggleSidebar,isMobile} = useSidebar()
     if(!isMobile){
         return (
@@ -87,8 +90,8 @@ export const DashSidebar = () => {
                                 <DropdownMenu>
                                     <DropdownMenuTrigger>
                                         <Avatar className=' w-8 h-8'>
-                                            {data?.data?.user.image ?
-                                                <AvatarImage src={data?.data.user.image}/>
+                                            {session?.user.user_metadata.picture ?
+                                                <AvatarImage src={session.user.user_metadata.picture}/>
                                                 :
     
                                                 <Skeleton className='w-full h-full'/>
@@ -98,8 +101,8 @@ export const DashSidebar = () => {
                                         </Avatar>
                                         <div className={state === 'expanded' ? 'block' : 'hidden'}>
                                             <span
-                                                className='inline font-bold '>{data?.data?.user?.name?.toLowerCase()}</span>
-                                            <h1 className='text-sm text-slate-500'>{data?.data?.user?.email}</h1>
+                                                className='inline font-bold '>{session?.user?.user_metadata?.name.toLowerCase()}</span>
+                                            <h1 className='text-sm text-slate-500'>{session?.user?.email}</h1>
                                         </div>
     
     
@@ -126,5 +129,7 @@ export const DashSidebar = () => {
             </Sidebar>
         );
     }
+
+    return null ;
   
 };

@@ -17,9 +17,9 @@ const CopySecretKey = ({ secretKey }:{secretKey:string}) => {
   };
 
   return (
-    <div className="w-full h-6 rounded-md bg-gray-700 text-white relative  px-3 flex items-center">
+    <div className="w-fit  h-6 rounded-md bg-gray-700 text-white relative  px-3 flex items-center">
       <span className="truncate mr-4">
-        {' ● '.repeat(secretKey.length - 2 as number) }
+        {secretKey.slice(0,2) + '*'.repeat(secretKey.length - 4) }
       </span>
       <Button
         className="absolute right-3 h-full flex items-center justify-center p-1"

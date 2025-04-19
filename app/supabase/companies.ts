@@ -1,22 +1,23 @@
 'use server'
 import supabase from "@/app/supabase/supabase.configuration";
+import { AuthSession } from "@supabase/supabase-js";
 import {Session} from "next-auth";
 import {JWT} from "next-auth/jwt";
 
-export async function LoadCompanyData(id: string | undefined, name: string, logo: File, info: string) {
+export async function LoadCompanyData(id: string | undefined, name: string,  info: string) {
 
     const {error} = await supabase.from('companies').insert({id: id, company_name: name, information: info});
-    const upload = await supabase.storage.from('companies_logo').upload(`/${id}`, logo);
-    if (error || upload.error) {
-        return {
-            error: error || upload.error
-        };
-    }
+    // const upload = await supabase.storage.from('companies_logo').upload(`/${id}`, logo);
+    if (error) {
+        return { error };
+      }
+    
+      return { error: null };
 
 
 }
 
-export async function CheckFirstTime(session: Session | null) {
+export async function CheckFirstTime(session: AuthSession | null) {
     const {data} = await supabase.from('companies').select('id').eq('id', session?.user.id)
     return data?.length === 0;
 

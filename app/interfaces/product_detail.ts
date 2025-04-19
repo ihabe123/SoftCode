@@ -1,4 +1,4 @@
-import { ProductsInterface } from "@/components/cards/ProductCard"
+// TypeScript interface for product details
 export default interface Product {
     product_id:string,
     product_name:string,

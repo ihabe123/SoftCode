@@ -1,6 +1,6 @@
 'use client'
 import {Button} from "@/components/ui/button";
-import {SessionContext, signOut} from "next-auth/react";
+import {SessionContext} from "@/app/GlobalContext/sessionContext";
 import {useContext, useEffect, useState} from "react";
 import {Skeleton} from "@/components/ui/skeleton";
 
@@ -19,14 +19,16 @@ import { DropdownMenu } from "../ui/dropdown-menu";
 import { Avatar, AvatarImage } from "../ui/avatar";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { Separator } from "../ui/separator";
+import { signOut } from "@/app/supabase/auth/auth";
 
 
 export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) => {
-    const userData = useContext(SessionContext)
+    const {session}= useContext(SessionContext)
     const companyData = useContext(CompanyContext)
     const [loading, setLoading] = useState(false)
     const {isMobile}= useSidebar()
     const router = useRouter()
+    const [isOpen, setIsOpen] = useState(false)
     const [name, setName] = useState<string | undefined>(undefined)
     const [logo, setLogo] = useState<string | undefined>(undefined)
     const pathname = usePathname();
@@ -34,13 +36,13 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     const queryClient = useQueryClient()
     const busketItemsData = useQuery({
         queryKey: ['busketItems'],
-        queryFn: () => getBusketItem(userData?.data?.user.id),
-        enabled: !!userData?.data?.user.id,
+        queryFn: () => getBusketItem(session?.user.id),
+        enabled: !!session?.user.id,
         refetchInterval: false, refetchOnWindowFocus: false
     })
     useEffect(() => {
 
-        if (!isFirstTime && userData?.data?.user) {
+        if (!isFirstTime && session?.user) {
 
 
             setLogo(companyData?.publicUrl);
@@ -64,9 +66,9 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
         }
 
 
-    }, [userData, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title, queryClient]);
+    }, [session, isFirstTime, id, name, logo, companyData?.publicUrl, companyData?.title, queryClient]);
 
-    const userId = userData?.data?.user.id;
+    const userId = session?.user.id;
     return (
         <header
             className={`md:w-full w-screen py-5  h-[70px]   items-center bg-sidebar   flex  px-5 md:px-16 ${!isFirstTime ? 'justify-between' : 'justify-end'}`}>
@@ -80,7 +82,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
 
                 {!isMobile && <Button onClick={() => {
                     setLoading(true);
-                    signOut({callbackUrl: '/auth'})
+                    signOut();
                     
                 }} loading={loading} 
                 
@@ -89,14 +91,15 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                 </Button>}
                 {busketItemsData.isPending ? <Skeleton/> :
                     <Button variant='ghost' size='icon' className='relative' onClick={() => {
-                        router.push(`/dashboard/${userData?.data?.user.id}/cart`)
+                        router.push(`/dashboard/${session?.user.id}/cart`)
                     }}>
                         <ShoppingCart/>
                         <div
                             className='absolute -bottom-2 bg-black dark:bg-white text-white dark:text-black w-5 h-5 -right-2 rounded-full'>{busketItemsData.data}</div>
                     </Button>}
 
-                   {isMobile &&  <Sheet >
+                   {isMobile && 
+                    <Sheet open={isOpen} onOpenChange={setIsOpen}>
   <SheetTrigger asChild>
     <Button variant='ghost' size='icon'  >
         <Menu/>
@@ -111,8 +114,8 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     <DropdownMenu>
                                     <DropdownMenuTrigger className="flex items-center gap-2">
                                         <Avatar className=' w-16 h-16'>
-                                            {userData?.data?.user.image ?
-                                                <AvatarImage src={userData?.data.user.image}/>
+                                            {session?.user.user_metadata.picture ?
+                                                <AvatarImage src={session.user.user_metadata.picture}/>
                                                 :
     
                                                 <Skeleton className='w-full h-full'/>
@@ -122,8 +125,8 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
                                         </Avatar>
                                         <div className='text-start space-y-0'>
                                             <span
-                                                className='inline font-bold '>{userData?.data?.user?.name?.toLowerCase()}</span>
-                                            <h1 className='text-sm text-slate-500'>{userData?.data?.user?.email}</h1>
+                                                className='inline font-bold '>{session?.user?.user_metadata.name.toLowerCase()}</span>
+                                            <h1 className='text-sm text-slate-500'>{session?.user?.email}</h1>
                                         </div>
     
     
@@ -146,9 +149,9 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     
     </div>
     <div className="grid grid-cols-1 w-full gap-4 my-5 ">
-   <Link href={`dashboard/${userId}`} className="flex gap-4 items-center" ><House size={30} /> Home</Link>
-      <Link href='/' className="flex gap-4 items-center"><ChartBarBig size={30} /> statics</Link>
-      <Link href={`/dashboard/${userId}/shop`} className="flex gap-4 items-center"><ShoppingBasket size={30} /> Shop</Link>
+   <Link href={`dashboard/${userId}/`} className="flex gap-4 items-center" onClick={()=>setIsOpen(false)}><House size={30} /> Home</Link>
+      <Link href='/' className="flex gap-4 items-center"   onClick={()=>setIsOpen(false)}><ChartBarBig size={30} /> statics</Link>
+      <Link href={`/dashboard/${userId}/shop`} className="flex gap-4 items-center"  onClick={()=>setIsOpen(false)}><ShoppingBasket size={30} /> Shop</Link>
     </div>
     <SheetFooter className="absolute bottom-0 w-full p-5">
    
@@ -156,7 +159,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
    
                                 <Button onClick={() => {
         setLoading(true);
-        signOut({callbackUrl: '/auth'})
+        signOut()
         setLoading(false)
         
         
@@ -167,7 +170,7 @@ export const DashNavbar = ({isFirstTime}: { isFirstTime: boolean | undefined }) 
     </Button>
    </div>
   
-
+                                        
 
     
   </SheetFooter>

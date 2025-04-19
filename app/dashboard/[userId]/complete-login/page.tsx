@@ -2,9 +2,7 @@
 
 
 import {redirect, useRouter} from "next/navigation";
-import {useState} from "react";
-
-
+import {useContext, useState} from "react";
 import {Input} from "@/components/ui/input";
 import {LoadImage} from "@/components/LoadImage";
 import {LoadCompanyData} from "@/app/supabase/companies";
@@ -17,22 +15,24 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {Button} from "@/components/ui/button";
 import Image from "next/image";
 import {toast} from "sonner";
-import {useSession} from "next-auth/react";
+
 import {Textarea} from "@/components/ui/textarea";
 import {useQueryClient} from "@tanstack/react-query";
+import { SessionContext } from "@/app/GlobalContext/sessionContext";
+import { LoadCompanyLogo } from "@/app/supabase/storage";
+
 
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [loading, setLoading] = useState<boolean>(false)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const queryClient = useQueryClient()
-    const data: boolean | undefined = queryClient.getQueryData(['isFirstTime'])
+    // const data: boolean | undefined = queryClient.getQueryData(['isFirstTime'])
 
 // eslint-disable-next-line react-hooks/rules-of-hooks
-    const userData = useSession()
-    if (!data) {
-        return redirect(`/dashboard/${userData.data?.user.id}`)
-    }
+    const {session} = useContext(SessionContext)
+    
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter()
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -47,12 +47,16 @@ const page = () => {
 
 
     const handleSubmit = async (values: z.infer<typeof companySchema>) => {
+        console.log('values', values+' session', session?.user.id)
         setLoading(true);
-        const error = await LoadCompanyData(userData?.data?.user.id, values.name, values.logo, values.info);
-        if (error?.error) {
-            toast.error(error?.error?.message);
+        const error = await LoadCompanyData(session?.user.id, values.name,values.info);
+        const error1 = await LoadCompanyLogo(session?.user.id, values.logo);
+        if (error?.error || error1?.error) {
+            toast.error(error?.error?.message || error1?.error?.message);
+            
         } else {
             router.push('/dashboard')
+            return;
         }
         setLoading(false);
 
@@ -60,8 +64,8 @@ const page = () => {
     }
     return (
         <section className='px-20 py-10 space-y-7 bg-sidebar h-screen w-full'>
-
-            <h1 className='text-4xl font-bold'>{userData?.data?.user?.name},</h1>
+        
+            <h1 className='text-4xl font-bold'>{session?.user?.user_metadata.name}, {session?.user.id}</h1>
             <p className='text-gray-500 dark:text-gray-400'>You&#39;re almost there! Please follow the instructions
                 below to complete your login process.</p>
             <div className='flex'>

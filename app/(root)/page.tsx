@@ -41,16 +41,21 @@ export default function Home() {
 
 
     return (
-        <section className=' w-screen relative h-full overflow-hidden '>
-            <Image
-                src='/hero.jpg'
-                alt='hero'
-                fill
-                className='-z-10 left-0 top-0 w-screen h-screen object-cover'
-                aria-hidden="true"
-            />
-            <HomeNavbar/>
-            <HeroSec/>
+        <section className=' w-screen relative h-full overflow-hidden bg-transparent '>
+            <div className=' w-screen h-screen   relative heroSection '>
+            {/* <Image
+                           src='/background.jpg'
+                           alt='hero'
+                           fill
+                           className='z-0 left-0 top-0 w-screen h-screen object-cover absolute '
+                           aria-hidden="true"
+                       /> */}
+                       <HomeNavbar/>
+                       <HeroSec/>
+            </div>
+
+            
+            
             <div className='backdrop-blur-2xl'>
                 <HighlightSec/>
                 <RatingSec/>

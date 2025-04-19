@@ -2,6 +2,7 @@
 
 import Stripe from "stripe";
 import {ProductsInterface} from "@/components/cards/ProductCard";
+import exp from "constants";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
@@ -79,6 +80,29 @@ export async function getProductIdWithSession(sessionId: string) {
         const e = error as Error;
         console.error('Error retrieving product IDs:', e);
         return {error: e.message || 'An error occurred'};
+    }
+}
+export async function getCheckoutDetails(sessionId:string) {
+    try {
+        const session = await stripe.checkout.sessions.retrieve(sessionId);
+        
+        return {
+            amountTotal: session.amount_total,
+            currency: session.currency,
+            paymentStatus: session.payment_status,
+            customer: session.customer_details,
+            metadata: session.metadata,
+            subscription: session.subscription,
+            status: session.status,
+            created: session.created,
+            lineItems: session.line_items,
+            expiration: session.expires_at,
+            creation: session.created,
+            
+          };
+    } catch (error) {
+        console.error('Error retrieving checkout session:', error);
+        throw error;
     }
 }
 

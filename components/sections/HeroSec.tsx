@@ -1,27 +1,22 @@
 'use client'
 
 
-import {Button} from "@/components/ui/button";
 
+import { Badge } from "../ui/badge";
 export const HeroSec = () => {
 
 
     return (
         <section
-            className='  w-screen h-[calc(100vh-75px)]  md:p-10 p-5  md:flex   relative  items-center'>
-            <main className='mx-auto   grid gap-10'>
-                < h1 className='text-6xl font-extrabold text-white text-center'> Discover Apps for Every Need</h1>
-                <p className='text-2xl text-white text-center px-5 leading-10'>Find apps to boost productivity, enhance
-                    learning,
-                    and
-                    enjoy your
-                    free time, all in one place,all the tools
-                    you need are in one place—trusted by developers and relied upon by customers.</p>
-                <div className='mx-auto gap-8 grid-cols-2 grid'>
-                    <Button variant='outline' size='lg'>Learn more</Button>
-                    <Button size='lg'>Get started</Button>
-                </div>
-            </main>
+            className='  w-screen h-[calc(100vh-75px)]  md:p-10 py-20  p-5  md:flex flex-col   relative   z-20 '>
+                
+          <main className="text-center mx-auto mt-10  h-fit">
+          <Badge className=" h-7 rounded-full bg-red-500  text-white text-center mb-3 hover:cursor-pointer" color="black">AI powered features</Badge>
+          <h1 className="text-5xl font-bold mb-4">Powerful</h1>
+          <h1 className="text-5xl font-bold mb-4">Scalable</h1>
+          <h1 className="text-5xl font-bold">Buissness-Ready</h1>
+          </main>
+          <p className="w-1/2 text-center mx-auto mt-6">learning,and enjoy your free time, all in one place,all the tools you need are in one place—trusted by developers and relied upon by customers.</p>
 
         </section>
     );

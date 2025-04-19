@@ -1,6 +1,6 @@
 'use client'
 import {useContext, useEffect, useMemo, useState} from "react";
-import {SessionContext} from "next-auth/react";
+
 import {GetBusket} from "@/app/supabase/products";
 import {ProductCart} from "@/components/cards/ProductCart";
 import supabase from "@/app/supabase/supabase.configuration";
@@ -8,13 +8,14 @@ import {useQuery, useQueryClient} from "@tanstack/react-query";
 import {Input} from "@/components/ui/input";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {useRouter} from "next/navigation";
+import { SessionContext } from "@/app/GlobalContext/sessionContext";
 
 
 const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter()
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const userData = useContext(SessionContext)
+    const {session:userData} = useContext(SessionContext)
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [status, setStatus] = useState<'pending' | 'submitted' | 'closed' | 'none'>('none')
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -26,7 +27,7 @@ const page = () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const {data, isPending} = useQuery({
         queryKey: ['busket'],
-        queryFn: () => GetBusket(userData?.data?.user.id as string),
+        queryFn: () => GetBusket(userData?.user.id as string),
 
     })
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -44,7 +45,7 @@ const page = () => {
         }).subscribe()
 
 
-    }, [queryClient, userData?.data?.user.id]);
+    }, [queryClient, userData?.user.id]);
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const searchProducts = useMemo(() => {
@@ -60,7 +61,7 @@ const page = () => {
         <section className='w-full min-h-screen bg-sidebar p-3'>
             <div className='space-y-4 my-4'>
 
-                <h1 className='text-3xl font-bold'>Hi {userData?.data?.user.name} !</h1>
+                <h1 className='text-3xl font-bold'>Hi {userData?.user.user_metadata.name} !</h1>
                 <p>You have {data?.length} items in your cart. Ready to check out?</p>
             </div>
             <main className='w-full h-full '>
@@ -82,7 +83,7 @@ const page = () => {
 
                     {searchProducts?.length !== 0 ? searchProducts?.map((p, index) => (
                         <ProductCart key={index} {...p} product_imageUrl={p.product_imageUrl}
-                                     userId={userData?.data?.user.id}/>
+                                     userId={userData?.user.id}/>
                     )) : <h1 className='text-center mt-10 text-xl font-bold'>No result here</h1>}
 
 
